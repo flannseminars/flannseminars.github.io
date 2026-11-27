@@ -105,7 +105,27 @@
                             delimiter: '"'
                         },
                         datatables_options: {
-                            paging: false
+                            paging: false,
+                            order: [[0, 'desc']],          // newest first; DataTables defaults to oldest first
+                            columnDefs: [{
+                                targets: 0,
+                                render: function (data, type) {
+                                    if (type !== 'sort' && type !== 'type') return data;   // display text unchanged
+
+                                    var m = /^\s*([A-Za-z]+\s+\d{1,2},\s*\d{4})/.exec(data);
+                                    if (!m) return 0;                                      // unparseable → bottom
+                                    var t = Date.parse(m[1]);
+                                    if (isNaN(t)) return 0;
+
+                                    // optional tie-break if two events share a date
+                                    var tm = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(data);
+                                    if (tm) {
+                                        var h = (+tm[1] % 12) + (tm[3].toUpperCase() === 'PM' ? 12 : 0);
+                                        t += (h * 60 + +tm[2]) * 60000;
+                                    }
+                                    return t;
+                                }
+                            }]
                         },
                         custom_formatting: [
                             [4, function (links) {
