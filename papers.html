@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Papers and public discussions from the FLaNN Seminars community.">
+    <title>Paper discussions · FLaNN Seminars</title>
+    <link rel="icon" type="image/webp" href="img/flann.webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="paper-archive.css">
+</head>
+<body>
+    <a class="visuallyhidden focusable" href="#main">Skip to content</a>
+    <div class="wrapAll clearfix">
+        <aside class="sidebar">
+            <div class="logo">
+                <a href="index.html"><img src="img/flann.webp" alt="FLaNN Seminars home"></a>
+            </div>
+            <nav class="navigation" aria-label="Site navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="papers.html" aria-current="true">Paper discussions</a></li>
+                    <li><a href="schedule.html">Schedule</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="workshop.html">Workshop</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div class="mainsection">
+            <nav class="tabs clearfix" aria-label="Site tabs">
+                <div class="tabsLeft">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a class="active" href="papers.html" aria-current="true">Paper discussions</a></li>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="workshop.html">Workshop</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <main id="main" class="article">
+                <noscript>Enable JavaScript to browse the paper discussions, or visit the <a href="schedule.html">seminar schedule</a>.</noscript>
+                <div id="view"><p class="load-message" role="status">Opening the archive…</p></div>
+            </main>
+            <footer class="pagefooter method1">
+                Template by <a href="http://html5-templates.com/" target="_blank" rel="nofollow noopener">HTML5 Templates</a>
+            </footer>
+        </div>
+    </div>
+    <template id="archive-layout">
+        <h1>Paper discussions</h1>
+        <div class="archive-tools">
+            <label for="paper-search">Search papers</label>
+            <input id="paper-search" type="search" placeholder="Title, author, or keyword" autocomplete="off">
+            <span id="paper-count" role="status"></span>
+            <a href="papers.html?suggest=1">Suggest a paper</a>
+        </div>
+        <nav class="date-index" aria-label="Browse papers by publication date">
+            <div id="date-links"></div>
+        </nav>
+        <div id="paper-results"></div>
+    </template>
+    <script src="js/paper-archive.js" onerror="document.querySelector('.load-message').textContent = 'The archive script could not load. Check that the js folder is alongside papers.html and reload.'"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* The sidebar, tabs, article, headings, and links use the shared site stylesheet. */
+.sidebar {
+    box-sizing: border-box;
+}
+.tabsLeft {
+    max-width: 100%;
+}
+.article {
+    overflow-wrap: anywhere;
+}
+.archive-tools, .date-links, .suggestion-controls, .discussion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3em .85em;
+}
+.archive-tools, .suggestion-form {
+    margin: 1em 0;
+}
+.archive-tools input, .suggestion-controls input {
+    box-sizing: border-box;
+    width: 23em;
+    max-width: 100%;
+    padding: .3em .5em;
+}
+#paper-count, .note-meta, .discussion-status {
+    color: #54595d;
+}
+.date-link[aria-current] {
+    color: inherit;
+    font-weight: bold;
+}
+.paper-list {
+    list-style: disc;
+    padding: 0 0 .4em 1.8em;
+}
+.back-link {
+    display: inline-block;
+    margin-bottom: .65em;
+}
+.suggestion-controls {
+    margin: .3em 0;
+}
+.discussion-list {
+    max-width: 85ch;
+    margin-top: 1em;
+    border-bottom: 1px solid #c8ccd1;
+}
+.discussion-note {
+    border-top: 1px solid #c8ccd1;
+}
+.discussion-note > .note-summary {
+    display: list-item;
+    padding: .55em .45em;
+    color: #202122;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.note-summary::marker {
+    color: #54595d;
+}
+.note-summary:hover, .discussion-note[open] > .note-summary {
+    background: #f8f9fa;
+}
+.note-summary:focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: -2px;
+}
+.note-summary-meta {
+    display: block;
+    margin-left: 1.05em;
+    font-size: .92em;
+    color: #54595d;
+}
+.discussion-note > .note-meta, .discussion-note > .note-fields {
+    padding-inline: .5em;
+}
+.discussion-children {
+    margin: .8em 0 .8em .4em;
+    padding-left: 1em;
+    border-left: 1px solid #a2a9b1;
+}
+.discussion-children .discussion-children .discussion-children .discussion-children {
+    margin-left: 0;
+    padding-left: .3em;
+}
+.note-fields dt {
+    font-weight: bold;
+}
+.note-fields dd {
+    margin: 0 0 .8em;
+}
+.field-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+    .article {
+        padding: .8em;
+    }
+    .archive-tools input, .suggestion-controls input {
+        width: 100%;
+    }
+    .discussion-children {
+        margin-left: 0;
+        padding-left: .45em;
+    }
+}

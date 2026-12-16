@@ -1,0 +1,76 @@
+[
+  {
+    "id": "non-uniform-language-identification",
+    "title": "Non-Uniform Language Identification in the Limit",
+    "authors": ["Anay Mehrotra", "Amin Saberi", "Grigoris Velegkas", "Carey Yi"],
+    "published": "2026-12-15",
+    "arxiv": "2612.23785"
+  },
+  {
+    "id": "songmae",
+    "title": "SongMAE: A bioacoustic encoder for birdsong",
+    "authors": ["George Vengrovski", "Timothy J Gardner"],
+    "published": "2026-12",
+    "openreview": "MpqPwI6BRs",
+    "venue": "TMLR"
+  },
+  {
+    "id": "transformer-cookbook",
+    "title": "The Transformer Cookbook",
+    "authors": ["Andy Yang", "Christopher Watson", "Anton Xue", "Satwik Bhattamishra", "Jose Llarena", "William Merrill", "Emile Dos Santos Ferreira", "Anej Svete", "David Chiang"],
+    "published": "2025-10-01",
+    "dateSource": "arxiv",
+    "summary": "How do you choose attention weights to look up a value, or combine layers to recognize balanced brackets? The authors give explicit constructions for these tasks and collect the ingredients needed to build others.",
+    "openreview": "sPshCSvDrX",
+    "arxiv": "2510.00368",
+    "venue": "TMLR 2026"
+  },
+  {
+    "id": "attention-with-markov",
+    "title": "Attention with Markov: A Curious Case of Single-layer Transformers",
+    "authors": ["Ashok Vardhan Makkuva", "Marco Bondaschi", "Adway Girish", "Alliot Nagle", "Martin Jaggi", "Hyeji Kim", "Michael Gastpar"],
+    "published": "2025-01-22",
+    "summary": "A transformer learns to predict the next state of a Markov chain. The authors identify settings where a single layer gets stuck predicting state frequencies and misses the dependence on the previous state.",
+    "openreview": "SqZ0KY4qBD",
+    "arxiv": "2402.04161",
+    "venue": "ICLR 2025"
+  },
+  {
+    "id": "formal-languages-survey",
+    "title": "What Formal Languages Can Transformers Express? A Survey",
+    "authors": ["Lena Strobl", "William Merrill", "Gail Weiss", "David Chiang", "Dana Angluin"],
+    "published": "2023-11-01",
+    "summary": "Proofs about transformer expressivity can give different answers for the same language. This survey traces those differences to assumptions about the models and sets out a framework for comparing the results.",
+    "arxiv": "2311.00208",
+    "venue": "TACL 2024"
+  },
+  {
+    "id": "transformers-learn-shortcuts",
+    "title": "Transformers Learn Shortcuts to Automata",
+    "authors": ["Bingbin Liu", "Jordan T. Ash", "Surbhi Goel", "Akshay Krishnamurthy", "Cyril Zhang"],
+    "published": "2023-02-01",
+    "summary": "A finite automaton reads one symbol at a time. This paper shows how a transformer can combine many transitions in parallel, and tests which shortcuts emerge during training.",
+    "openreview": "De4FYqjFueZ",
+    "arxiv": "2210.10749",
+    "venue": "ICLR 2023"
+  },
+  {
+    "id": "regular-constrained-crfs",
+    "title": "Constraining Linear-chain CRFs to Regular Languages",
+    "authors": ["Sean Papay", "Roman Klinger", "Sebastian Padó"],
+    "published": "2022-01-28",
+    "summary": "The authors use finite automata to specify which label sequences a conditional random field can produce. They incorporate those restrictions into training and decoding, and test the approach on semantic role labeling.",
+    "openreview": "jbrgwbv8nD",
+    "arxiv": "2106.07306",
+    "venue": "ICLR 2022"
+  },
+  {
+    "id": "thinking-like-transformers",
+    "title": "Thinking Like Transformers",
+    "authors": ["Gail Weiss", "Yoav Goldberg", "Eran Yahav"],
+    "published": "2021-06-13",
+    "summary": "The authors introduce RASP, a small programming language that models attention and feed-forward layers. Programs for sorting and counting illustrate how to reason about the number of layers and heads a task needs.",
+    "arxiv": "2106.06981",
+    "venue": "ICML 2021"
+  }
+]
