@@ -1,0 +1,578 @@
+/* The sidebar, tabs, article, headings, and links use the shared site stylesheet. */
+.sidebar {
+    box-sizing: border-box;
+}
+
+.tabsLeft {
+    max-width: 100%;
+}
+
+.article {
+    overflow-wrap: anywhere;
+}
+
+.archive-tools,
+.date-links,
+.suggestion-controls,
+.discussion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3em .85em;
+}
+
+.archive-tools,
+.suggestion-form {
+    margin: 1em 0;
+}
+
+.archive-tools input,
+.suggestion-controls input {
+    box-sizing: border-box;
+    width: 23em;
+    max-width: 100%;
+    padding: .3em .5em;
+}
+
+#paper-count,
+.note-meta,
+.discussion-status {
+    color: #54595d;
+}
+
+.date-link[aria-current] {
+    color: inherit;
+    font-weight: bold;
+}
+
+.paper-list {
+    list-style: disc;
+    padding: 0 0 .4em 1.8em;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: .65em;
+}
+
+.suggestion-controls {
+    margin: .3em 0;
+}
+
+.discussion-list {
+    max-width: 85ch;
+    margin-top: 1em;
+    border-bottom: 1px solid #c8ccd1;
+}
+
+.discussion-note {
+    border-top: 1px solid #c8ccd1;
+}
+
+.discussion-note>.note-summary {
+    display: list-item;
+    padding: .55em .45em;
+    color: #202122;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.note-summary::marker {
+    color: #54595d;
+}
+
+.note-summary:hover,
+.discussion-note[open]>.note-summary {
+    background: #f8f9fa;
+}
+
+.note-summary:focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: -2px;
+}
+
+.note-summary-meta {
+    display: block;
+    margin-left: 1.05em;
+    font-size: .92em;
+    color: #54595d;
+}
+
+.discussion-note>.note-meta,
+.discussion-note>.note-fields {
+    padding-inline: .5em;
+}
+
+.discussion-children {
+    margin: .8em 0 .8em .4em;
+    padding-left: 1em;
+    border-left: 1px solid #a2a9b1;
+}
+
+.discussion-children .discussion-children .discussion-children .discussion-children {
+    margin-left: 0;
+    padding-left: .3em;
+}
+
+.note-fields dt {
+    font-weight: bold;
+}
+
+.note-fields dd {
+    margin: 0 0 .8em;
+}
+
+.field-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Community comments */
+.paper-subsection {
+    max-width: 85ch;
+    margin-top: 1.2em;
+}
+
+.comment-list {
+    border-bottom: 1px solid #c8ccd1;
+}
+
+.community-comment {
+    padding: .7em .45em .5em;
+    border-top: 1px solid #c8ccd1;
+}
+
+.comment-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .2em .6em;
+}
+
+.comment-avatar {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.comment-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaecf0;
+    color: #54595d;
+    font-size: .8em;
+    font-weight: bold;
+}
+
+.comment-name {
+    color: #202122;
+    font-weight: bold;
+}
+
+.comment-handle,
+.comment-meta,
+.comment-hint,
+.comment-empty,
+.comment-replying,
+.comment-thanks,
+.paper-comment-count {
+    color: #54595d;
+}
+
+.comment-meta {
+    font-size: .92em;
+}
+
+.comment-meta a {
+    color: inherit;
+}
+
+.comment-sample,
+.comment-featured-label {
+    padding: 0 .4em;
+    border: 1px solid #c8ccd1;
+    border-radius: 2px;
+    font-size: .9em;
+}
+
+.comment-featured-label {
+    border-color: #a3d3ff;
+    background: #eaf3ff;
+    color: #202122;
+}
+
+.comment-body {
+    margin: .45em 0 .2em calc(32px + .6em);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Prefixed with .article to outrank the site's own paragraph margins. */
+.article .comment-featured-note,
+.article .comment-thanks,
+.article .comment-actions,
+.article .thanks-form {
+    margin: .3em 0 .2em calc(32px + .6em);
+    font-size: .92em;
+}
+
+.comment-featured-note {
+    padding: .3em .6em;
+    border-left: 3px solid #36c;
+    background: #f8f9fa;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 1em;
+}
+
+.comment-action {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #0645ad;
+    font: inherit;
+    cursor: pointer;
+}
+
+.comment-action:hover {
+    text-decoration: underline;
+}
+
+.thanks-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4em .6em;
+}
+
+.thanks-form input {
+    width: 12em;
+    padding: .25em .4em;
+    border: 1px solid #a2a9b1;
+    border-radius: 2px;
+    font: inherit;
+}
+
+.thanks-form .comment-submit {
+    padding: .25em .7em;
+}
+
+.thanks-form .comment-hint {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.thanks-form .comment-hint:empty {
+    display: none;
+}
+
+.comment-replies {
+    margin: .5em 0 0 calc(16px + .3em);
+    padding-left: 1em;
+    border-left: 1px solid #a2a9b1;
+}
+
+.comment-replies .community-comment {
+    padding-bottom: 0;
+}
+
+.comment-replies .community-comment:first-child {
+    border-top: 0;
+}
+
+.comment-form {
+    margin: 1.2em 0 .5em;
+    padding: .2em 1em 1em;
+    background: #f8f9fa;
+    border: 1px solid #c8ccd1;
+}
+
+.comment-field {
+    display: flex;
+    flex-direction: column;
+    gap: .15em;
+    margin: .75em 0;
+}
+
+.comment-field label {
+    font-weight: bold;
+}
+
+.comment-hint {
+    font-size: .92em;
+}
+
+.comment-field input,
+.comment-field textarea,
+.comment-copy {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .35em .5em;
+    border: 1px solid #a2a9b1;
+    border-radius: 2px;
+    font: inherit;
+}
+
+.comment-field input {
+    max-width: 23em;
+}
+
+.comment-field textarea {
+    resize: vertical;
+}
+
+.comment-submit {
+    padding: .4em 1em;
+    border: 1px solid #36c;
+    border-radius: 2px;
+    background: #36c;
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comment-submit:hover {
+    background: #447ff5;
+}
+
+.comment-field :focus-visible,
+.thanks-form :focus-visible,
+.comment-submit:focus-visible,
+.comment-action:focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: 1px;
+}
+
+.comment-result:not(:empty) {
+    margin-top: .7em;
+}
+
+.comment-copy {
+    margin: .4em 0;
+    font-family: var(--code-font);
+    font-size: .9em;
+}
+
+/* Sidebar: community goal and recent comments, in the style of the site's sidebar lists */
+.community-sidebar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-portlet {
+    margin-bottom: 1.2em;
+}
+
+.sidebar-portlet p {
+    margin: .4em 0;
+    font-size: .75em;
+    line-height: 1.35;
+    color: #202122;
+}
+
+.sidebar-portlet .goal-count {
+    margin-top: .1em;
+    color: #54595d;
+}
+
+.goal-progress {
+    display: block;
+    width: 100%;
+    height: .5em;
+    appearance: none;
+    border: 0;
+    border-radius: 2px;
+    background: #eaecf0;
+}
+
+.goal-progress::-webkit-progress-bar {
+    border-radius: 2px;
+    background: #eaecf0;
+}
+
+.goal-progress::-webkit-progress-value {
+    border-radius: 2px;
+    background: #36c;
+}
+
+.goal-progress::-moz-progress-bar {
+    border-radius: 2px;
+    background: #36c;
+}
+
+/* People directory: no ranks, and no sorting by counts */
+.people-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.people-table {
+    border-collapse: collapse;
+    font-size: .95em;
+}
+
+.people-table th,
+.people-table td {
+    padding: .45em .8em .45em 0;
+    border-bottom: 1px solid #c8ccd1;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.people-table th {
+    color: #54595d;
+    font-weight: normal;
+    font-size: .92em;
+}
+
+.people-table .people-number {
+    text-align: right;
+}
+
+.people-person {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+}
+
+.people-sort {
+    color: #54595d;
+}
+
+/* Profiles */
+.profile {
+    max-width: 85ch;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: .9em;
+}
+
+.profile-header .comment-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.2em;
+}
+
+.profile-header h1 {
+    margin-bottom: 0;
+}
+
+.profile-handle {
+    margin: .1em 0 0;
+    color: #54595d;
+}
+
+.profile-about {
+    white-space: pre-wrap;
+}
+
+.profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6em 2em;
+    margin: 1em 0;
+}
+
+.profile-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.profile-stats dt {
+    color: #54595d;
+    font-size: .92em;
+}
+
+.profile-stats dd {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6em;
+    padding: 0;
+    list-style: none;
+}
+
+.profile-badge {
+    display: flex;
+    flex-direction: column;
+    width: 13em;
+    padding: .45em .7em;
+    border: 1px solid #c8ccd1;
+    border-radius: 2px;
+    background: #f8f9fa;
+}
+
+.badge-count {
+    color: #54595d;
+}
+
+.badge-description {
+    color: #54595d;
+    font-size: .9em;
+}
+
+.profile-comment {
+    padding: .6em 0;
+    border-top: 1px solid #c8ccd1;
+}
+
+.profile-comment .comment-body,
+.article .profile-comment .comment-featured-note,
+.article .profile-comment .comment-thanks {
+    margin-left: 0;
+}
+
+.profile-comment-meta {
+    margin: 0 0 .3em;
+    color: #54595d;
+    font-size: .92em;
+}
+
+.profile-edit {
+    margin-top: 1.5em;
+}
+
+@media (max-width: 550px) {
+    .article {
+        padding: .8em;
+    }
+
+    .archive-tools input,
+    .suggestion-controls input {
+        width: 100%;
+    }
+
+    .discussion-children,
+    .comment-replies {
+        margin-left: 0;
+        padding-left: .45em;
+    }
+
+    .comment-body,
+    .article .comment-featured-note,
+    .article .comment-thanks,
+    .article .comment-actions,
+    .article .thanks-form {
+        margin-left: 0;
+    }
+
+    /* The sidebar is too narrow on phones; the archive still shows comment counts. */
+    .community-sidebar {
+        display: none;
+    }
+}

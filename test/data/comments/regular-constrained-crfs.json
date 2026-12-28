@@ -1,0 +1,62 @@
+{
+  "paper": "regular-constrained-crfs",
+  "comments": [
+    {
+      "id": "2026-12-14-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-14",
+      "body": "For FLaNN folks, a nice way to read the construction: a plain linear-chain CRF can put positive probability on every label sequence that avoids forbidden bigrams, so its support is a local language. Using automaton edges as tags is the classic trick that every regular language is the image of a local language under a letter-to-letter map (Medvedev). So a RegCCRF is a CRF over a local language, followed by a projection.\n\nOne question: if two accepting paths spell the same label string, the string's probability is a sum over paths, and the best path need not be the best string. Is that why the claim that finding the best path is the same as finding the best string (point 2 in reviewer 82Jb's summary) needs an unambiguous automaton?",
+      "sample": true
+    },
+    {
+      "id": "2026-12-16-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-16",
+      "body": "That's how I read it too. With an unambiguous automaton each string in the language has exactly one accepting path, so path and string probabilities coincide. A DFA always qualifies, but determinizing can blow up the number of states. Since the tags are edges, inference is roughly quadratic in the number of edges, which reviewer ephA also points out. Constraints like \"at most k spans of each type\" get expensive quickly.",
+      "replyTo": "2026-12-14-mokafor",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "mokafor",
+          "date": "2026-12-17",
+          "name": "Mira Okafor"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-18",
+      "body": "Has anyone put a RegCCRF output layer on a transformer encoder for a formal-language task? Bounded-depth Dyck or parity would be natural, since both are regular. The constraint guarantees well-formed outputs, but I'm more curious whether constrained training changes what the encoder learns, compared with constraining only at decoding. The synthetic experiments in Section 6 look like a good starting point.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-20-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-20",
+      "body": "I'd be interested in this too. If you compare against their numbers, note the authors' 2023 post below: a bug in their inference code had lowered the reported scores, and the updated arXiv version has the corrected results.",
+      "replyTo": "2026-12-18-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-22-rabebe",
+      "name": "Ruth Abebe",
+      "github": "rabebe",
+      "date": "2026-12-22",
+      "body": "The gain on semantic role labeling is modest. I'd like to know how often the unconstrained model's outputs violate the constraints at all. If violations are rare, constrained decoding can only help a little, and the interesting question becomes when constrained training helps.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-24-quietlemma",
+      "name": "quietlemma",
+      "github": "quietlemma",
+      "date": "2026-12-24",
+      "body": "Credit to the authors for posting the 2023 correction publicly and updating the arXiv version. I wish more papers did this.",
+      "sample": true
+    }
+  ]
+}

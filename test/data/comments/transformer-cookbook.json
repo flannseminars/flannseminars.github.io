@@ -1,0 +1,37 @@
+{
+  "paper": "transformer-cookbook",
+  "comments": [
+    {
+      "id": "2026-12-02-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-02",
+      "body": "Bookmarked. Having the standard constructions in one place with one notation is a real service, and the worked examples are what I'll point students to.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-08-jmbeki",
+      "name": "Jonah Mbeki",
+      "github": "jmbeki",
+      "date": "2026-12-08",
+      "body": "How do the recipes deal with layer normalization? Several constructions in earlier papers break once layer norm is added, so I'd like to know which recipes survive it as written.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-15-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-15",
+      "body": "For each recipe, I'd like a line on the precision and weight magnitudes it needs as the input length grows. Simulating hard attention with softmax usually needs weights that grow with n, and that is often where a construction stops being realistic.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-18-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-18",
+      "body": "This pairs well with Thinking Like Transformers on this site. Many recipes have a natural RASP counterpart, and compiling them with Tracr would be a nice exercise for a reading group.",
+      "sample": true
+    }
+  ]
+}

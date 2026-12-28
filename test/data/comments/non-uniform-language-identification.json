@@ -1,0 +1,58 @@
+{
+  "paper": "non-uniform-language-identification",
+  "comments": [
+    {
+      "id": "2026-12-17-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-17",
+      "body": "A summary for anyone who hasn't read it yet. In Gold's model, the learner only has to be right eventually. Non-uniform identification asks for a bound d*(L) for each target: after seeing d*(L) distinct strings of L, in any order, the learner is right. The even numbers and all natural numbers are identifiable in the limit but not non-uniformly, since an adversary can show you as many even numbers as it likes before an odd one. The main theorem says a collection is non-uniformly identifiable exactly when any two languages in it have finite intersection and, for each language, its proper sublanguages in the collection have bounded size.",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "trivera",
+          "date": "2026-12-18",
+          "name": "Tomás Rivera"
+        },
+        {
+          "github": "swhitfield",
+          "date": "2026-12-21",
+          "name": "Sam Whitfield"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-18",
+      "body": "Why count distinct examples rather than time steps?",
+      "sample": true
+    },
+    {
+      "id": "2026-12-19-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-19",
+      "body": "If repeats counted, an adversary could repeat one string indefinitely, and no finite bound in time steps would hold for any interesting collection. Counting distinct strings is what makes the bound meaningful.",
+      "replyTo": "2026-12-18-trivera",
+      "sample": true
+    },
+    {
+      "id": "2026-12-21-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-21",
+      "body": "The trace-coloring result is striking: coloring each prefix of each example with one of two colors makes every countable collection of infinite languages non-uniformly identifiable. The authors motivate it with chain-of-thought traces. Is the coloring rule carrying so much information that the result is closer to being told the answer?",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-rabebe",
+      "name": "Ruth Abebe",
+      "github": "rabebe",
+      "date": "2026-12-23",
+      "body": "The theorems are clean, but the LLM motivation feels loose. The guarantees are worst case over every order of presentation, which is far from how training data arrive. I'd like a discussion of what changes if examples are drawn at random.",
+      "sample": true
+    }
+  ]
+}

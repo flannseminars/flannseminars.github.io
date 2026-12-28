@@ -1,0 +1,53 @@
+{
+  "paper": "songmae",
+  "comments": [
+    {
+      "id": "2026-12-06-jmbeki",
+      "name": "Jonah Mbeki",
+      "github": "jmbeki",
+      "date": "2026-12-06",
+      "body": "What is the connection to formal languages here? I'm curious why this is in the archive.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-07-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-07",
+      "body": "Birdsong syntax has a long history of finite-state and Markov models, especially for Bengalese finch song. Those analyses start from a sequence of syllable labels, so an encoder that segments and classifies syllables well sits upstream of the grammar questions we care about.",
+      "replyTo": "2026-12-06-jmbeki",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "jmbeki",
+          "date": "2026-12-07",
+          "name": "Jonah Mbeki"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-09",
+      "body": "The point that encoders borrowed from speech use time steps too coarse for syllables is well taken. Working at 2 ms resolution is a design choice I'd like to see in other bioacoustics work.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-14-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-14",
+      "body": "On a first read I couldn't tell how much of the gain comes from the finer resolution and how much from pretraining on birdsong. Retraining a baseline encoder at the same resolution on the same data would separate the two.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-20-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-20",
+      "body": "A later bioRxiv preprint on bird vocalization detection uses SongMAE as the student in a distillation setup with a vision-language teacher. It's useful for seeing how the encoder does on detection outside the authors' own benchmarks.",
+      "sample": true
+    }
+  ]
+}

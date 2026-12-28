@@ -1,0 +1,46 @@
+{
+  "paper": "attention-with-markov",
+  "comments": [
+    {
+      "id": "2026-12-03-quietlemma",
+      "name": "quietlemma",
+      "github": "quietlemma",
+      "date": "2026-12-03",
+      "body": "It's rare to see a loss-landscape result this explicit. Restricting to binary first-order chains makes the global minimum (the bigram predictor) and the bad local minimum (the unigram predictor) easy to state.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-06-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-06",
+      "body": "Does the bad local minimum survive without weight tying between the embedding and output layers? I remember tying being part of the condition.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-07-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-07",
+      "body": "As I read it, tying is part of the condition, together with the chain's switching probabilities summing to more than 1. Worth checking against the theorem statement, though.",
+      "replyTo": "2026-12-06-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-13-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-13",
+      "body": "Related: \"The Evolution of Statistical Induction Heads\" (Edelman et al., 2024) studies in-context learning of Markov chains. Models there also pass through a unigram stage before learning bigram statistics.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-16-rabebe",
+      "name": "Ruth Abebe",
+      "github": "rabebe",
+      "date": "2026-12-16",
+      "body": "The setting is very narrow. I'd like to know whether the landscape picture holds for larger state spaces or higher-order chains, or whether it is specific to the binary case.",
+      "sample": true
+    }
+  ]
+}

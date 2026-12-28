@@ -1,0 +1,64 @@
+{
+  "paper": "formal-languages-survey",
+  "comments": [
+    {
+      "id": "2026-12-01-rabebe",
+      "name": "Ruth Abebe",
+      "github": "rabebe",
+      "date": "2026-12-01",
+      "body": "The tables organized by attention type, precision and position encoding saved me weeks when I started reading this literature. The survey makes it obvious why two papers can seem to contradict each other.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-04-jmbeki",
+      "name": "Jonah Mbeki",
+      "github": "jmbeki",
+      "date": "2026-12-04",
+      "body": "Newcomer question: what is the practical difference between unique hard attention, average hard attention and softmax attention?",
+      "sample": true
+    },
+    {
+      "id": "2026-12-05-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-05",
+      "body": "Unique hard attention puts all its weight on one position with the highest score. Average hard attention spreads it evenly over all positions tied for the highest score. Softmax weights every position. The difference matters: averaging lets a model count, so it can recognize majority, while unique hard attention stays within AC⁰. With logarithmic precision, softmax transformers are in TC⁰.",
+      "replyTo": "2026-12-04-jmbeki",
+      "featured": "A clear, patient answer to a newcomer’s question.",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "jmbeki",
+          "date": "2026-12-05",
+          "name": "Jonah Mbeki"
+        },
+        {
+          "github": "rabebe",
+          "date": "2026-12-08",
+          "name": "Ruth Abebe"
+        },
+        {
+          "github": "hsato",
+          "date": "2026-12-12",
+          "name": "Hana Sato"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-12",
+      "body": "There has been a lot of progress since the survey, including exact characterizations such as masked unique hard attention and the star-free languages, and the C-RASP results on counting. A FLiKi page tracking which entries in the tables have since been settled would be great.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-14-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-14",
+      "body": "I wish the survey said more about learnability. Readers often take \"expressible\" to mean \"will be learned\", and a short section on that gap, even just pointers, would prevent a common misreading.",
+      "sample": true
+    }
+  ]
+}

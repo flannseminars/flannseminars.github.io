@@ -1,0 +1,46 @@
+{
+  "paper": "transformers-learn-shortcuts",
+  "comments": [
+    {
+      "id": "2026-12-03-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-03",
+      "body": "Bringing Krohn–Rhodes theory into this area was a great move. Splitting semiautomata into solvable and non-solvable gives a clean prediction: constant depth suffices for the first, while the second needs depth that grows with the sequence length unless TC⁰ = NC¹.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-06-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-06",
+      "body": "The constructions show that shallow solutions exist. The experiments show that gradient descent finds solutions that work in distribution but break when the input statistics change. Those are different claims, and the title blurs them. I'm not convinced we know the trained networks implement anything like the constructed shortcuts.",
+      "featured": "Separates what the constructions prove from what the experiments show.",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "pnatarajan",
+          "date": "2026-12-07",
+          "name": "Priya Natarajan"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-08",
+      "body": "Has anyone measured empirically how the depth needed grows with sequence length for a non-solvable group like S₅, compared with a solvable one? The lower bound is conditional, so it would be nice to see the separation show up in training.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-11-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-11",
+      "body": "Related: \"The Illusion of State in State-Space Models\" (Merrill, Petty and Sabharwal, 2024) makes the same TC⁰ argument for state-space models and tests state tracking on permutation groups.",
+      "replyTo": "2026-12-08-fandersson",
+      "sample": true
+    }
+  ]
+}

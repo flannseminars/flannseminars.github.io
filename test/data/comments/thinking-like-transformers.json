@@ -1,0 +1,68 @@
+{
+  "paper": "thinking-like-transformers",
+  "comments": [
+    {
+      "id": "2026-12-02-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-02",
+      "body": "Still the paper I give new students first. Writing the RASP program before asking whether a model can learn the task changed how I think about layer and head counts. The histogram and sort programs are short enough to trace by hand.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-04-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-04",
+      "body": "RASP is more generous than a real transformer in ways that matter. Aggregate averages exactly, element-wise operations can be any function, and selector_width hides a construction that needs a beginning-of-sequence token and an MLP. So \"there is a short RASP program\" is weaker evidence that a task is learnable than it looks. RASP-L (Zhou et al., 2023) restricts the language for exactly this reason.",
+      "featured": "A fair critique that names the specific assumptions and points to follow-up work.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-05-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-05",
+      "body": "Agreed, especially on precision. The survey on this site is a good map of which of these assumptions change the expressivity results.",
+      "replyTo": "2026-12-04-fandersson",
+      "sample": true
+    },
+    {
+      "id": "2026-12-07-jmbeki",
+      "name": "Jonah Mbeki",
+      "github": "jmbeki",
+      "date": "2026-12-07",
+      "body": "If you want to run RASP programs as actual weights, Tracr (Lindner et al., 2023) compiles a variant of RASP into transformer parameters. The compiled models are useful as ground truth for interpretability methods.",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "hsato",
+          "date": "2026-12-08",
+          "name": "Hana Sato"
+        },
+        {
+          "github": "fandersson",
+          "date": "2026-12-09",
+          "name": "Felix Andersson"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-quietlemma",
+      "name": "quietlemma",
+      "github": "quietlemma",
+      "date": "2026-12-09",
+      "body": "Is there a characterization of exactly which languages RASP programs recognize? Without limits on precision and on the element-wise functions, it seems like it could be very large.",
+      "sample": true
+    },
+    {
+      "id": "2026-12-10-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-10",
+      "body": "Not for full RASP, as far as I know. The exact results are for restricted versions: B-RASP, which corresponds to masked hard-attention transformers and recognizes exactly the star-free languages, and C-RASP, which adds counting.",
+      "replyTo": "2026-12-09-quietlemma",
+      "sample": true
+    }
+  ]
+}

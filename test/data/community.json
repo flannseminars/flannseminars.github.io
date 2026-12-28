@@ -1,0 +1,761 @@
+{
+  "goal": {
+    "title": "January goal",
+    "text": "Help us reach 60 comments by the end of January.",
+    "target": 60,
+    "deadline": "2027-01-31",
+    "current": 40
+  },
+  "papers": {
+    "non-uniform-language-identification": 5,
+    "songmae": 5,
+    "transformer-cookbook": 4,
+    "attention-with-markov": 5,
+    "formal-languages-survey": 5,
+    "transformers-learn-shortcuts": 4,
+    "regular-constrained-crfs": 6,
+    "thinking-like-transformers": 6
+  },
+  "recent": [
+    {
+      "paper": "regular-constrained-crfs",
+      "id": "2026-12-24-quietlemma",
+      "github": "quietlemma",
+      "name": "quietlemma",
+      "date": "2026-12-24"
+    },
+    {
+      "paper": "non-uniform-language-identification",
+      "id": "2026-12-23-rabebe",
+      "github": "rabebe",
+      "name": "Ruth Abebe",
+      "date": "2026-12-23"
+    },
+    {
+      "paper": "regular-constrained-crfs",
+      "id": "2026-12-22-rabebe",
+      "github": "rabebe",
+      "name": "Ruth Abebe",
+      "date": "2026-12-22"
+    },
+    {
+      "paper": "non-uniform-language-identification",
+      "id": "2026-12-21-swhitfield",
+      "github": "swhitfield",
+      "name": "Sam Whitfield",
+      "date": "2026-12-21"
+    },
+    {
+      "paper": "songmae",
+      "id": "2026-12-20-swhitfield",
+      "github": "swhitfield",
+      "name": "Sam Whitfield",
+      "date": "2026-12-20"
+    },
+    {
+      "paper": "regular-constrained-crfs",
+      "id": "2026-12-20-swhitfield",
+      "github": "swhitfield",
+      "name": "Sam Whitfield",
+      "date": "2026-12-20"
+    }
+  ],
+  "people": {
+    "quietlemma": {
+      "github": "quietlemma",
+      "comments": [
+        {
+          "paper": "regular-constrained-crfs",
+          "id": "2026-12-24-quietlemma",
+          "name": "quietlemma",
+          "date": "2026-12-24",
+          "body": "Credit to the authors for posting the 2023 correction publicly and updating the arXiv version. I wish more papers did this.",
+          "sample": true
+        },
+        {
+          "paper": "thinking-like-transformers",
+          "id": "2026-12-09-quietlemma",
+          "name": "quietlemma",
+          "date": "2026-12-09",
+          "body": "Is there a characterization of exactly which languages RASP programs recognize? Without limits on precision and on the element-wise functions, it seems like it could be very large.",
+          "sample": true
+        },
+        {
+          "paper": "attention-with-markov",
+          "id": "2026-12-03-quietlemma",
+          "name": "quietlemma",
+          "date": "2026-12-03",
+          "body": "It's rare to see a loss-landscape result this explicit. Restricting to binary first-order chains makes the global minimum (the bigram predictor) and the bad local minimum (the unigram predictor) easy to state.",
+          "sample": true
+        }
+      ],
+      "badges": [
+        {
+          "id": "conversation",
+          "count": 1
+        },
+        {
+          "id": "opened",
+          "count": 1
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "quietlemma",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-03",
+      "lastActive": "2026-12-24",
+      "stats": {
+        "comments": 3,
+        "replies": 0,
+        "papers": 3,
+        "thanksReceived": 0,
+        "thanksGiven": 0
+      }
+    },
+    "pnatarajan": {
+      "github": "pnatarajan",
+      "comments": [
+        {
+          "paper": "non-uniform-language-identification",
+          "id": "2026-12-19-pnatarajan",
+          "name": "Priya Natarajan",
+          "date": "2026-12-19",
+          "body": "If repeats counted, an adversary could repeat one string indefinitely, and no finite bound in time steps would hold for any interesting collection. Counting distinct strings is what makes the bound meaningful.",
+          "replyTo": "2026-12-18-trivera",
+          "sample": true,
+          "replyToName": "Tomás Rivera"
+        },
+        {
+          "paper": "regular-constrained-crfs",
+          "id": "2026-12-18-pnatarajan",
+          "name": "Priya Natarajan",
+          "date": "2026-12-18",
+          "body": "Has anyone put a RegCCRF output layer on a transformer encoder for a formal-language task? Bounded-depth Dyck or parity would be natural, since both are regular. The constraint guarantees well-formed outputs, but I'm more curious whether constrained training changes what the encoder learns, compared with constraining only at decoding. The synthetic experiments in Section 6 look like a good starting point.",
+          "sample": true
+        },
+        {
+          "paper": "songmae",
+          "id": "2026-12-09-pnatarajan",
+          "name": "Priya Natarajan",
+          "date": "2026-12-09",
+          "body": "The point that encoders borrowed from speech use time steps too coarse for syllables is well taken. Working at 2 ms resolution is a design choice I'd like to see in other bioacoustics work.",
+          "sample": true
+        },
+        {
+          "paper": "attention-with-markov",
+          "id": "2026-12-06-pnatarajan",
+          "name": "Priya Natarajan",
+          "date": "2026-12-06",
+          "body": "Does the bad local minimum survive without weight tying between the embedding and output layers? I remember tying being part of the condition.",
+          "sample": true
+        },
+        {
+          "paper": "transformers-learn-shortcuts",
+          "id": "2026-12-03-pnatarajan",
+          "name": "Priya Natarajan",
+          "date": "2026-12-03",
+          "body": "Bringing Krohn–Rhodes theory into this area was a great move. Splitting semiautomata into solvable and non-solvable gives a clean prediction: constant depth suffices for the first, while the second needs depth that grows with the sequence length unless TC⁰ = NC¹.",
+          "sample": true
+        }
+      ],
+      "badges": [
+        {
+          "id": "conversation",
+          "count": 2
+        },
+        {
+          "id": "opened",
+          "count": 1
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Priya Natarajan",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-03",
+      "lastActive": "2026-12-19",
+      "stats": {
+        "comments": 5,
+        "replies": 1,
+        "papers": 5,
+        "thanksReceived": 0,
+        "thanksGiven": 1
+      }
+    },
+    "trivera": {
+      "github": "trivera",
+      "comments": [
+        {
+          "paper": "non-uniform-language-identification",
+          "id": "2026-12-18-trivera",
+          "name": "Tomás Rivera",
+          "date": "2026-12-18",
+          "body": "Why count distinct examples rather than time steps?",
+          "sample": true
+        },
+        {
+          "paper": "regular-constrained-crfs",
+          "id": "2026-12-16-trivera",
+          "name": "Tomás Rivera",
+          "date": "2026-12-16",
+          "body": "That's how I read it too. With an unambiguous automaton each string in the language has exactly one accepting path, so path and string probabilities coincide. A DFA always qualifies, but determinizing can blow up the number of states. Since the tags are edges, inference is roughly quadratic in the number of edges, which reviewer ephA also points out. Constraints like \"at most k spans of each type\" get expensive quickly.",
+          "replyTo": "2026-12-14-mokafor",
+          "sample": true,
+          "thanks": [
+            {
+              "github": "mokafor",
+              "date": "2026-12-17",
+              "name": "Mira Okafor"
+            }
+          ],
+          "replyToName": "Mira Okafor"
+        },
+        {
+          "paper": "attention-with-markov",
+          "id": "2026-12-07-trivera",
+          "name": "Tomás Rivera",
+          "date": "2026-12-07",
+          "body": "As I read it, tying is part of the condition, together with the chain's switching probabilities summing to more than 1. Worth checking against the theorem statement, though.",
+          "replyTo": "2026-12-06-pnatarajan",
+          "sample": true,
+          "replyToName": "Priya Natarajan"
+        },
+        {
+          "paper": "transformers-learn-shortcuts",
+          "id": "2026-12-06-trivera",
+          "name": "Tomás Rivera",
+          "date": "2026-12-06",
+          "body": "The constructions show that shallow solutions exist. The experiments show that gradient descent finds solutions that work in distribution but break when the input statistics change. Those are different claims, and the title blurs them. I'm not convinced we know the trained networks implement anything like the constructed shortcuts.",
+          "featured": "Separates what the constructions prove from what the experiments show.",
+          "sample": true,
+          "thanks": [
+            {
+              "github": "pnatarajan",
+              "date": "2026-12-07",
+              "name": "Priya Natarajan"
+            }
+          ]
+        }
+      ],
+      "badges": [
+        {
+          "id": "conversation",
+          "count": 1
+        },
+        {
+          "id": "featured",
+          "count": 1
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Tomás Rivera",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-06",
+      "lastActive": "2026-12-18",
+      "stats": {
+        "comments": 4,
+        "replies": 2,
+        "papers": 4,
+        "thanksReceived": 2,
+        "thanksGiven": 1
+      }
+    },
+    "swhitfield": {
+      "github": "swhitfield",
+      "comments": [
+        {
+          "paper": "non-uniform-language-identification",
+          "id": "2026-12-21-swhitfield",
+          "name": "Sam Whitfield",
+          "date": "2026-12-21",
+          "body": "The trace-coloring result is striking: coloring each prefix of each example with one of two colors makes every countable collection of infinite languages non-uniformly identifiable. The authors motivate it with chain-of-thought traces. Is the coloring rule carrying so much information that the result is closer to being told the answer?",
+          "sample": true
+        },
+        {
+          "paper": "regular-constrained-crfs",
+          "id": "2026-12-20-swhitfield",
+          "name": "Sam Whitfield",
+          "date": "2026-12-20",
+          "body": "I'd be interested in this too. If you compare against their numbers, note the authors' 2023 post below: a bug in their inference code had lowered the reported scores, and the updated arXiv version has the corrected results.",
+          "replyTo": "2026-12-18-pnatarajan",
+          "sample": true,
+          "replyToName": "Priya Natarajan"
+        },
+        {
+          "paper": "songmae",
+          "id": "2026-12-20-swhitfield",
+          "name": "Sam Whitfield",
+          "date": "2026-12-20",
+          "body": "A later bioRxiv preprint on bird vocalization detection uses SongMAE as the student in a distillation setup with a vision-language teacher. It's useful for seeing how the encoder does on detection outside the authors' own benchmarks.",
+          "sample": true
+        },
+        {
+          "paper": "attention-with-markov",
+          "id": "2026-12-13-swhitfield",
+          "name": "Sam Whitfield",
+          "date": "2026-12-13",
+          "body": "Related: \"The Evolution of Statistical Induction Heads\" (Edelman et al., 2024) studies in-context learning of Markov chains. Models there also pass through a unigram stage before learning bigram statistics.",
+          "sample": true
+        },
+        {
+          "paper": "transformers-learn-shortcuts",
+          "id": "2026-12-11-swhitfield",
+          "name": "Sam Whitfield",
+          "date": "2026-12-11",
+          "body": "Related: \"The Illusion of State in State-Space Models\" (Merrill, Petty and Sabharwal, 2024) makes the same TC⁰ argument for state-space models and tests state tracking on permutation groups.",
+          "replyTo": "2026-12-08-fandersson",
+          "sample": true,
+          "replyToName": "Felix Andersson"
+        }
+      ],
+      "badges": [
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Sam Whitfield",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-11",
+      "lastActive": "2026-12-21",
+      "stats": {
+        "comments": 5,
+        "replies": 2,
+        "papers": 5,
+        "thanksReceived": 0,
+        "thanksGiven": 1
+      }
+    },
+    "rabebe": {
+      "github": "rabebe",
+      "comments": [
+        {
+          "paper": "non-uniform-language-identification",
+          "id": "2026-12-23-rabebe",
+          "name": "Ruth Abebe",
+          "date": "2026-12-23",
+          "body": "The theorems are clean, but the LLM motivation feels loose. The guarantees are worst case over every order of presentation, which is far from how training data arrive. I'd like a discussion of what changes if examples are drawn at random.",
+          "sample": true
+        },
+        {
+          "paper": "regular-constrained-crfs",
+          "id": "2026-12-22-rabebe",
+          "name": "Ruth Abebe",
+          "date": "2026-12-22",
+          "body": "The gain on semantic role labeling is modest. I'd like to know how often the unconstrained model's outputs violate the constraints at all. If violations are rare, constrained decoding can only help a little, and the interesting question becomes when constrained training helps.",
+          "sample": true
+        },
+        {
+          "paper": "attention-with-markov",
+          "id": "2026-12-16-rabebe",
+          "name": "Ruth Abebe",
+          "date": "2026-12-16",
+          "body": "The setting is very narrow. I'd like to know whether the landscape picture holds for larger state spaces or higher-order chains, or whether it is specific to the binary case.",
+          "sample": true
+        },
+        {
+          "paper": "formal-languages-survey",
+          "id": "2026-12-01-rabebe",
+          "name": "Ruth Abebe",
+          "date": "2026-12-01",
+          "body": "The tables organized by attention type, precision and position encoding saved me weeks when I started reading this literature. The survey makes it obvious why two papers can seem to contradict each other.",
+          "sample": true
+        }
+      ],
+      "badges": [
+        {
+          "id": "opened",
+          "count": 1
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Ruth Abebe",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-01",
+      "lastActive": "2026-12-23",
+      "stats": {
+        "comments": 4,
+        "replies": 0,
+        "papers": 4,
+        "thanksReceived": 0,
+        "thanksGiven": 1
+      }
+    },
+    "jmbeki": {
+      "github": "jmbeki",
+      "comments": [
+        {
+          "paper": "transformer-cookbook",
+          "id": "2026-12-08-jmbeki",
+          "name": "Jonah Mbeki",
+          "date": "2026-12-08",
+          "body": "How do the recipes deal with layer normalization? Several constructions in earlier papers break once layer norm is added, so I'd like to know which recipes survive it as written.",
+          "sample": true
+        },
+        {
+          "paper": "thinking-like-transformers",
+          "id": "2026-12-07-jmbeki",
+          "name": "Jonah Mbeki",
+          "date": "2026-12-07",
+          "body": "If you want to run RASP programs as actual weights, Tracr (Lindner et al., 2023) compiles a variant of RASP into transformer parameters. The compiled models are useful as ground truth for interpretability methods.",
+          "sample": true,
+          "thanks": [
+            {
+              "github": "hsato",
+              "date": "2026-12-08",
+              "name": "Hana Sato"
+            },
+            {
+              "github": "fandersson",
+              "date": "2026-12-09",
+              "name": "Felix Andersson"
+            }
+          ]
+        },
+        {
+          "paper": "songmae",
+          "id": "2026-12-06-jmbeki",
+          "name": "Jonah Mbeki",
+          "date": "2026-12-06",
+          "body": "What is the connection to formal languages here? I'm curious why this is in the archive.",
+          "sample": true
+        },
+        {
+          "paper": "formal-languages-survey",
+          "id": "2026-12-04-jmbeki",
+          "name": "Jonah Mbeki",
+          "date": "2026-12-04",
+          "body": "Newcomer question: what is the practical difference between unique hard attention, average hard attention and softmax attention?",
+          "sample": true
+        }
+      ],
+      "badges": [
+        {
+          "id": "conversation",
+          "count": 2
+        },
+        {
+          "id": "opened",
+          "count": 1
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Jonah Mbeki",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-04",
+      "lastActive": "2026-12-08",
+      "stats": {
+        "comments": 4,
+        "replies": 0,
+        "papers": 4,
+        "thanksReceived": 2,
+        "thanksGiven": 2
+      }
+    },
+    "mokafor": {
+      "github": "mokafor",
+      "comments": [
+        {
+          "paper": "transformer-cookbook",
+          "id": "2026-12-18-mokafor",
+          "name": "Mira Okafor",
+          "date": "2026-12-18",
+          "body": "This pairs well with Thinking Like Transformers on this site. Many recipes have a natural RASP counterpart, and compiling them with Tracr would be a nice exercise for a reading group.",
+          "sample": true
+        },
+        {
+          "paper": "non-uniform-language-identification",
+          "id": "2026-12-17-mokafor",
+          "name": "Mira Okafor",
+          "date": "2026-12-17",
+          "body": "A summary for anyone who hasn't read it yet. In Gold's model, the learner only has to be right eventually. Non-uniform identification asks for a bound d*(L) for each target: after seeing d*(L) distinct strings of L, in any order, the learner is right. The even numbers and all natural numbers are identifiable in the limit but not non-uniformly, since an adversary can show you as many even numbers as it likes before an odd one. The main theorem says a collection is non-uniformly identifiable exactly when any two languages in it have finite intersection and, for each language, its proper sublanguages in the collection have bounded size.",
+          "sample": true,
+          "thanks": [
+            {
+              "github": "trivera",
+              "date": "2026-12-18",
+              "name": "Tomás Rivera"
+            },
+            {
+              "github": "swhitfield",
+              "date": "2026-12-21",
+              "name": "Sam Whitfield"
+            }
+          ]
+        },
+        {
+          "paper": "regular-constrained-crfs",
+          "id": "2026-12-14-mokafor",
+          "name": "Mira Okafor",
+          "date": "2026-12-14",
+          "body": "For FLaNN folks, a nice way to read the construction: a plain linear-chain CRF can put positive probability on every label sequence that avoids forbidden bigrams, so its support is a local language. Using automaton edges as tags is the classic trick that every regular language is the image of a local language under a letter-to-letter map (Medvedev). So a RegCCRF is a CRF over a local language, followed by a projection.\n\nOne question: if two accepting paths spell the same label string, the string's probability is a sum over paths, and the best path need not be the best string. Is that why the claim that finding the best path is the same as finding the best string (point 2 in reviewer 82Jb's summary) needs an unambiguous automaton?",
+          "sample": true
+        },
+        {
+          "paper": "formal-languages-survey",
+          "id": "2026-12-05-mokafor",
+          "name": "Mira Okafor",
+          "date": "2026-12-05",
+          "body": "Unique hard attention puts all its weight on one position with the highest score. Average hard attention spreads it evenly over all positions tied for the highest score. Softmax weights every position. The difference matters: averaging lets a model count, so it can recognize majority, while unique hard attention stays within AC⁰. With logarithmic precision, softmax transformers are in TC⁰.",
+          "replyTo": "2026-12-04-jmbeki",
+          "featured": "A clear, patient answer to a newcomer’s question.",
+          "sample": true,
+          "thanks": [
+            {
+              "github": "jmbeki",
+              "date": "2026-12-05",
+              "name": "Jonah Mbeki"
+            },
+            {
+              "github": "rabebe",
+              "date": "2026-12-08",
+              "name": "Ruth Abebe"
+            },
+            {
+              "github": "hsato",
+              "date": "2026-12-12",
+              "name": "Hana Sato"
+            }
+          ],
+          "replyToName": "Jonah Mbeki"
+        },
+        {
+          "paper": "thinking-like-transformers",
+          "id": "2026-12-05-mokafor",
+          "name": "Mira Okafor",
+          "date": "2026-12-05",
+          "body": "Agreed, especially on precision. The survey on this site is a good map of which of these assumptions change the expressivity results.",
+          "replyTo": "2026-12-04-fandersson",
+          "sample": true,
+          "replyToName": "Felix Andersson"
+        }
+      ],
+      "badges": [
+        {
+          "id": "appreciated",
+          "count": 1
+        },
+        {
+          "id": "conversation",
+          "count": 1
+        },
+        {
+          "id": "featured",
+          "count": 1
+        },
+        {
+          "id": "opened",
+          "count": 2
+        },
+        {
+          "id": "welcome",
+          "count": 2
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Mira Okafor",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-05",
+      "lastActive": "2026-12-18",
+      "stats": {
+        "comments": 5,
+        "replies": 2,
+        "papers": 5,
+        "thanksReceived": 5,
+        "thanksGiven": 1
+      }
+    },
+    "hsato": {
+      "github": "hsato",
+      "comments": [
+        {
+          "paper": "formal-languages-survey",
+          "id": "2026-12-12-hsato",
+          "name": "Hana Sato",
+          "date": "2026-12-12",
+          "body": "There has been a lot of progress since the survey, including exact characterizations such as masked unique hard attention and the star-free languages, and the C-RASP results on counting. A FLiKi page tracking which entries in the tables have since been settled would be great.",
+          "sample": true
+        },
+        {
+          "paper": "thinking-like-transformers",
+          "id": "2026-12-10-hsato",
+          "name": "Hana Sato",
+          "date": "2026-12-10",
+          "body": "Not for full RASP, as far as I know. The exact results are for restricted versions: B-RASP, which corresponds to masked hard-attention transformers and recognizes exactly the star-free languages, and C-RASP, which adds counting.",
+          "replyTo": "2026-12-09-quietlemma",
+          "sample": true,
+          "replyToName": "quietlemma"
+        },
+        {
+          "paper": "songmae",
+          "id": "2026-12-07-hsato",
+          "name": "Hana Sato",
+          "date": "2026-12-07",
+          "body": "Birdsong syntax has a long history of finite-state and Markov models, especially for Bengalese finch song. Those analyses start from a sequence of syllable labels, so an encoder that segments and classifies syllables well sits upstream of the grammar questions we care about.",
+          "replyTo": "2026-12-06-jmbeki",
+          "sample": true,
+          "thanks": [
+            {
+              "github": "jmbeki",
+              "date": "2026-12-07",
+              "name": "Jonah Mbeki"
+            }
+          ],
+          "replyToName": "Jonah Mbeki"
+        },
+        {
+          "paper": "thinking-like-transformers",
+          "id": "2026-12-02-hsato",
+          "name": "Hana Sato",
+          "date": "2026-12-02",
+          "body": "Still the paper I give new students first. Writing the RASP program before asking whether a model can learn the task changed how I think about layer and head counts. The histogram and sort programs are short enough to trace by hand.",
+          "sample": true
+        },
+        {
+          "paper": "transformer-cookbook",
+          "id": "2026-12-02-hsato",
+          "name": "Hana Sato",
+          "date": "2026-12-02",
+          "body": "Bookmarked. Having the standard constructions in one place with one notation is a real service, and the worked examples are what I'll point students to.",
+          "sample": true
+        }
+      ],
+      "badges": [
+        {
+          "id": "opened",
+          "count": 2
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Hana Sato",
+      "homepage": "",
+      "about": "Interested in expressivity results that come with constructions, and in teaching them. Happy to talk RASP with anyone starting out.",
+      "hasProfile": true,
+      "sample": true,
+      "firstActive": "2026-12-02",
+      "lastActive": "2026-12-12",
+      "stats": {
+        "comments": 5,
+        "replies": 2,
+        "papers": 4,
+        "thanksReceived": 1,
+        "thanksGiven": 2
+      }
+    },
+    "fandersson": {
+      "github": "fandersson",
+      "comments": [
+        {
+          "paper": "transformer-cookbook",
+          "id": "2026-12-15-fandersson",
+          "name": "Felix Andersson",
+          "date": "2026-12-15",
+          "body": "For each recipe, I'd like a line on the precision and weight magnitudes it needs as the input length grows. Simulating hard attention with softmax usually needs weights that grow with n, and that is often where a construction stops being realistic.",
+          "sample": true
+        },
+        {
+          "paper": "formal-languages-survey",
+          "id": "2026-12-14-fandersson",
+          "name": "Felix Andersson",
+          "date": "2026-12-14",
+          "body": "I wish the survey said more about learnability. Readers often take \"expressible\" to mean \"will be learned\", and a short section on that gap, even just pointers, would prevent a common misreading.",
+          "sample": true
+        },
+        {
+          "paper": "songmae",
+          "id": "2026-12-14-fandersson",
+          "name": "Felix Andersson",
+          "date": "2026-12-14",
+          "body": "On a first read I couldn't tell how much of the gain comes from the finer resolution and how much from pretraining on birdsong. Retraining a baseline encoder at the same resolution on the same data would separate the two.",
+          "sample": true
+        },
+        {
+          "paper": "transformers-learn-shortcuts",
+          "id": "2026-12-08-fandersson",
+          "name": "Felix Andersson",
+          "date": "2026-12-08",
+          "body": "Has anyone measured empirically how the depth needed grows with sequence length for a non-solvable group like S₅, compared with a solvable one? The lower bound is conditional, so it would be nice to see the separation show up in training.",
+          "sample": true
+        },
+        {
+          "paper": "thinking-like-transformers",
+          "id": "2026-12-04-fandersson",
+          "name": "Felix Andersson",
+          "date": "2026-12-04",
+          "body": "RASP is more generous than a real transformer in ways that matter. Aggregate averages exactly, element-wise operations can be any function, and selector_width hides a construction that needs a beginning-of-sequence token and an MLP. So \"there is a short RASP program\" is weaker evidence that a task is learnable than it looks. RASP-L (Zhou et al., 2023) restricts the language for exactly this reason.",
+          "featured": "A fair critique that names the specific assumptions and points to follow-up work.",
+          "sample": true
+        }
+      ],
+      "badges": [
+        {
+          "id": "conversation",
+          "count": 2
+        },
+        {
+          "id": "featured",
+          "count": 1
+        },
+        {
+          "id": "wide-reader",
+          "count": 1
+        }
+      ],
+      "name": "Felix Andersson",
+      "homepage": "",
+      "about": "",
+      "hasProfile": false,
+      "sample": true,
+      "firstActive": "2026-12-04",
+      "lastActive": "2026-12-15",
+      "stats": {
+        "comments": 5,
+        "replies": 0,
+        "papers": 5,
+        "thanksReceived": 0,
+        "thanksGiven": 1
+      }
+    }
+  }
+}
