@@ -43,7 +43,9 @@ const paperCommunity = (() => {
             progress.max = goal.target;
             progress.value = Math.min(goal.current, goal.target);
             progress.setAttribute("aria-label", goal.title);
-            box.append(progress, element("p", "goal-count", `${goal.current} of ${goal.target} comments`));
+            const since = goal.start ? " since " + new Date(goal.start + "T00:00").toLocaleDateString("en-US",
+                {month: "long", day: "numeric"}) : "";
+            box.append(progress, element("p", "goal-count", `${goal.current} of ${goal.target} comments${since}`));
             container.append(box);
         }
 
@@ -91,13 +93,13 @@ const paperCommunity = (() => {
         return list;
     }
 
-    function profileComment(entry, titles) {
+    function profileComment(entry, titles, people) {
         const item = element("article", "profile-comment");
         const top = element("p", "profile-comment-meta");
         top.append(link(titles.get(entry.paper) || entry.paper, comments.commentUrl(entry.paper, entry.id)),
-            " · " + entry.date);
+            " · " + comments.commentTime(entry).text);
         if (entry.replyToName) top.append(" · Reply to " + entry.replyToName);
-        item.append(top, element("div", "comment-body", entry.body));
+        item.append(top, ...comments.commentBody(entry, people));
         if (entry.featured) {
             const note = element("p", "comment-featured-note");
             note.append(element("strong", null, "Featured by the organizers: "), entry.featured);
@@ -128,6 +130,8 @@ const paperCommunity = (() => {
         }
         document.title = person.name + " · FLaNN Seminars";
         const titles = new Map(papers.map(paper => [paper.id, paper.title]));
+        // Mentions link to anyone who has commented anywhere.
+        const people = new Map(Object.values(community.people).map(p => [p.github.toLowerCase(), p.github]));
         const page = element("article", "profile");
 
         const top = element("header", "profile-header");
@@ -158,11 +162,11 @@ const paperCommunity = (() => {
         const featured = person.comments.filter(entry => entry.featured);
         if (featured.length) {
             page.append(element("h2", null, "Featured comments"));
-            for (const entry of featured) page.append(profileComment(entry, titles));
+            for (const entry of featured) page.append(profileComment(entry, titles, people));
         }
         page.append(element("h2", null, "Comments"));
         if (person.comments.length) {
-            for (const entry of person.comments) page.append(profileComment(entry, titles));
+            for (const entry of person.comments) page.append(profileComment(entry, titles, people));
         } else {
             page.append(element("p", "comment-empty", "No comments yet."));
         }

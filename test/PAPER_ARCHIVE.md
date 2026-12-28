@@ -30,7 +30,7 @@ Anyone with a GitHub account can comment on a paper, thank someone for a comment
 | `data/comments/PAPER_ID/COMMENT_ID.md` | A comment. The file name, without `.md`, is its ID and its link anchor: `papers.html?paper=PAPER_ID#comment-COMMENT_ID`. |
 | `data/thanks/PAPER_ID/COMMENT_ID/USERNAME.md` | A thanks. The file is named after the thanker's username in lowercase, so nobody can thank a comment twice. |
 | `data/people/USERNAME.md` | An optional profile: a display name, an `https://` homepage and a short description below the header. |
-| `data/community-goal.json` | The group goal shown in the sidebar until its deadline: a title, a text, a target number of comments and a deadline. Delete it to hide the goal. |
+| `data/community-goal.json` | The group goal shown in the sidebar until its deadline: a title, a text, a target number of comments and a deadline. An optional `start` date counts only comments from that day on. Delete the file to hide the goal. |
 
 A comment looks like this:
 
@@ -39,13 +39,16 @@ A comment looks like this:
 name: Ada Lovelace
 github: adalovelace
 date: 2026-12-28
+time: 17:38
 reply_to: 2026-12-14-mokafor
 ---
 
 The comment text, kept verbatim. Line breaks are preserved.
 ```
 
-`name` is optional and defaults to the username. `reply_to` is optional and names another comment on the same paper. A thanks has only `github` and `date`.
+`name` is optional and defaults to the username. `time` is optional, in UTC as `HH:MM`. The form fills it in, and readers see it in their own time zone. Comments are ordered by date, then time. `reply_to` is optional and names another comment on the same paper. Every reply, however indirect, is listed once under the comment that started the thread. A reply to a reply shows whom it answers. A thanks has only `github` and `date`.
+
+In the text, web addresses become links, `**text**` is shown in bold, and `@username` links to the profile of someone who has commented on the same paper. Posts longer than about 16 lines start folded behind "Show more".
 
 ### Reviewing a pull request
 

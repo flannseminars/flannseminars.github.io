@@ -1915,6 +1915,197 @@ const offlinePaperArchive = {
         "date": "2026-12-14",
         "body": "I wish the survey said more about learnability. Readers often take \"expressible\" to mean \"will be learned\", and a short section on that gap, even just pointers, would prevent a common misreading.",
         "sample": true
+      },
+      {
+        "id": "2026-12-22-0602-pnatarajan",
+        "name": "Priya Natarajan",
+        "github": "pnatarajan",
+        "date": "2026-12-22",
+        "body": "I wasn't sure where to post this, but this page seems right, since I could use some help.\n\nI reread the survey this week and finally understood something that had bugged me for a while: how PARITY can be both impossible and possible for transformers. Here's the longer version. It starts with perceptrons and ends with a question about what \"recognize\" should mean. 🧵\n\n**The impossibility results**\nHahn (2020) https://arxiv.org/abs/1906.06755 showed two things. With hard attention, a transformer can't recognize PARITY. With softmax attention, changing one input symbol changes the output by only O(1/n), so the model can't stay confidently right as inputs get longer. Hao, Angluin & Frank (2022) https://arxiv.org/abs/2204.06618 then put unique-hard-attention transformers inside AC⁰, and PARITY is famously not in AC⁰ (Furst, Saxe & Sipser 1984; Ajtai 1983).\n\n(Fun fact: parity was also the hard example in Minsky & Papert's Perceptrons, back in 1969.)\n\n**The possibility result**\nChiang & Cholak (2022) https://arxiv.org/abs/2202.12172 built a softmax transformer that does recognize PARITY, at every length. No contradiction with Hahn: the gap between its accept and reject outputs shrinks as n grows, just as the O(1/n) bound predicts. Adding layer normalization brings the gap back up to a constant, and layer norm is exactly the kind of component the bound doesn't cover.\n\n**So what actually differs?**\nThe survey's point, as I read it, is that results disagree because their assumptions do. For PARITY I count three:\n• attention: unique hard, average hard, or softmax\n• precision: fixed, O(log n), or unbounded\n• acceptance: does the output only need the right sign, or a margin that stays bounded away from 0?\nHahn's softmax result is about the third one, and Chiang & Cholak meet it only with layer norm.\n\n**Where I'd like help**\n(1) Is there a clean statement that softmax attention, with a constant margin and no layer norm, can't do PARITY at O(log n) precision? The O(1/n) argument handles exact arithmetic, but I'm not sure it survives rounding.\n(2) Merrill & Sabharwal (2023) https://arxiv.org/abs/2207.00729 put log-precision transformers in uniform TC⁰, and PARITY is in TC⁰, so the upper bound doesn't rule it out either. Is anything known in the other direction, i.e. a TC⁰ language that log-precision transformers provably can't recognize?\n\nFeedback very welcome. If this holds up, I'll turn it into a one-page cheat sheet for the reading group.",
+        "time": "06:02",
+        "featured": "Lays out why results about the same language disagree, then asks precise questions.",
+        "sample": true,
+        "thanks": [
+          {
+            "github": "nhaddad",
+            "date": "2026-12-23",
+            "name": "Noor Haddad"
+          },
+          {
+            "github": "quietlemma",
+            "date": "2026-12-23",
+            "name": "quietlemma"
+          },
+          {
+            "github": "tlindqvist",
+            "date": "2026-12-24",
+            "name": "theo"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-22-1209-fandersson",
+        "name": "Felix Andersson",
+        "github": "fandersson",
+        "date": "2026-12-22",
+        "body": "I haven't read through all of this yet, but I think @mokafor has been thinking about margins for the reading group too.",
+        "time": "12:09",
+        "replyTo": "2026-12-22-0602-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-22-1326-jmbeki",
+        "name": "Jonah Mbeki",
+        "github": "jmbeki",
+        "date": "2026-12-22",
+        "body": "Re the fun fact: Perceptrons is also often blamed for cooling interest in neural networks for years, so parity has a long history of ruining everyone's day 🙂",
+        "time": "13:26",
+        "replyTo": "2026-12-22-0602-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-22-1425-mokafor",
+        "name": "Mira Okafor",
+        "github": "mokafor",
+        "date": "2026-12-22",
+        "body": "On (1): I don't think it carries over for free. Hahn's argument uses the fact that the exact model is Lipschitz: nudge one input, and the output moves a little. Once you round to O(log n) bits at every layer, the model isn't Lipschitz anymore. Rounding is a step function, and steps are what hard attention is made of.\n\nSo the clean version of the statement is about the exact real-valued model. For the rounded one, I'd want to see an actual proof before believing either answer.",
+        "time": "14:25",
+        "replyTo": "2026-12-22-0602-pnatarajan",
+        "sample": true,
+        "thanks": [
+          {
+            "github": "pnatarajan",
+            "date": "2026-12-22",
+            "name": "Priya Natarajan"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-22-1442-pnatarajan",
+        "name": "Priya Natarajan",
+        "github": "pnatarajan",
+        "date": "2026-12-22",
+        "body": "Oh, that's a good point. So the rounding can do real work, not just add noise?",
+        "time": "14:42",
+        "replyTo": "2026-12-22-1425-mokafor",
+        "sample": true
+      },
+      {
+        "id": "2026-12-22-1532-mokafor",
+        "name": "Mira Okafor",
+        "github": "mokafor",
+        "date": "2026-12-22",
+        "body": "Yes. With enough steps you can build something that behaves like hard attention. That's also why the survey treats precision as its own assumption rather than an implementation detail.",
+        "time": "15:32",
+        "replyTo": "2026-12-22-1442-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-22-1549-rabebe",
+        "name": "Ruth Abebe",
+        "github": "rabebe",
+        "date": "2026-12-22",
+        "body": "On (2), careful about which TC⁰. Against non-uniform TC⁰ the separation is easy: a transformer with fixed rational weights decides a decidable language, while non-uniform TC⁰ contains undecidable unary languages. Against uniform TC⁰ I don't know of a clean separation, but I might be behind. The literature moves fast.",
+        "time": "15:49",
+        "replyTo": "2026-12-22-0602-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-22-1603-pnatarajan",
+        "name": "Priya Natarajan",
+        "github": "pnatarajan",
+        "date": "2026-12-22",
+        "body": "Right, I meant uniform. Thanks, that's a useful sanity check.",
+        "time": "16:03",
+        "replyTo": "2026-12-22-1549-rabebe",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-0735-nhaddad",
+        "name": "Noor Haddad",
+        "github": "nhaddad",
+        "date": "2026-12-23",
+        "body": "What's the difference between fixed precision and O(log n) precision from the point of view of the circuit?\nJust trying to follow the conversation above",
+        "time": "07:35",
+        "replyTo": "2026-12-22-0602-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-0751-pnatarajan",
+        "name": "Priya Natarajan",
+        "github": "pnatarajan",
+        "date": "2026-12-23",
+        "body": "Fixed precision means the number of bits doesn't grow with the input: think 32 bits, forever. O(log n) precision means the number of bits can grow, slowly, with the input length n. In circuit terms, each number is a bundle of wires, and with log precision the bundles get wider as inputs get longer.\n\nThat matters because with about log n bits you can write down any count up to n exactly, so averaging attention can count. With a fixed number of bits, once n is large enough, 1/n rounds to zero and counting breaks.",
+        "time": "07:51",
+        "replyTo": "2026-12-23-0735-nhaddad",
+        "sample": true,
+        "thanks": [
+          {
+            "github": "nhaddad",
+            "date": "2026-12-23",
+            "name": "Noor Haddad"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-23-0815-nhaddad",
+        "name": "Noor Haddad",
+        "github": "nhaddad",
+        "date": "2026-12-23",
+        "body": "OHH ok, thank you!",
+        "time": "08:15",
+        "replyTo": "2026-12-23-0751-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-0820-nhaddad",
+        "name": "Noor Haddad",
+        "github": "nhaddad",
+        "date": "2026-12-23",
+        "body": "So is that why the Chiang & Cholak construction needs more bits as n grows? Because it has to tell k ones from k+1?",
+        "time": "08:20",
+        "replyTo": "2026-12-23-0751-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-0851-mokafor",
+        "name": "Mira Okafor",
+        "github": "mokafor",
+        "date": "2026-12-23",
+        "body": "Pretty much! Attention averages over the input, which gives you k/n, the fraction of 1s. Telling k/n from (k+1)/n means resolving a difference of 1/n, and that takes about log n bits.",
+        "time": "08:51",
+        "replyTo": "2026-12-23-0820-nhaddad",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-0902-nhaddad",
+        "name": "Noor Haddad",
+        "github": "nhaddad",
+        "date": "2026-12-23",
+        "body": "Ah ok, it's getting clearer 🙂",
+        "time": "09:02",
+        "replyTo": "2026-12-23-0851-mokafor",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-1053-quietlemma",
+        "name": "quietlemma",
+        "github": "quietlemma",
+        "date": "2026-12-23",
+        "body": "Why stop at sign versus margin? There seems to be a whole spectrum: constant margin, 1/poly(n) margin, 2^(-poly(n)) margin. I'd guess each could give a different class, the same way precision does. Is there a paper that lines those up?",
+        "time": "10:53",
+        "replyTo": "2026-12-22-0602-pnatarajan",
+        "sample": true
+      },
+      {
+        "id": "2026-12-23-1621-pnatarajan",
+        "name": "Priya Natarajan",
+        "github": "pnatarajan",
+        "date": "2026-12-23",
+        "body": "That's exactly the right question, and I don't know of one. If anyone does, please post it here. Either way, I'll add it to the cheat sheet as an open question.",
+        "time": "16:21",
+        "replyTo": "2026-12-23-1053-quietlemma",
+        "sample": true
       }
     ],
     "non-uniform-language-identification": [
@@ -2178,6 +2369,104 @@ const offlinePaperArchive = {
         "date": "2026-12-18",
         "body": "This pairs well with Thinking Like Transformers on this site. Many recipes have a natural RASP counterpart, and compiling them with Tracr would be a nice exercise for a reading group.",
         "sample": true
+      },
+      {
+        "id": "2026-12-26-1002-swhitfield",
+        "name": "Sam Whitfield",
+        "github": "swhitfield",
+        "date": "2026-12-26",
+        "body": "I wasn't sure where to post this, but I'm stuck and could use a hand.\n\nI'm hand-building the balanced-brackets recipe in PyTorch, with ordinary softmax attention in place of hard attention. It works on short strings, but somewhere past length 200 it starts accepting strings that aren't balanced, like ones where a prefix dips below zero and then recovers. What am I doing wrong?\n\nMy setup:\n• layer 1: uniform causal attention to get (#open − #close) / i at each position i\n• layer 2: attend to the position with the most negative prefix value, and check that it's ≥ 0\n• output: accept if layer 2 passes and the final value is 0",
+        "time": "10:02",
+        "sample": true
+      },
+      {
+        "id": "2026-12-26-1040-fandersson",
+        "name": "Felix Andersson",
+        "github": "fandersson",
+        "date": "2026-12-26",
+        "body": "My guess is layer 2. Softmax with a fixed scale doesn't pick out a single position, it averages. If one prefix dips to −1 and the rest are positive, that position gets only a small share of the weight, and the average still comes out ≥ 0. In a long string the bad position gets outvoted.\n\nTry multiplying the layer-2 scores by something that grows with the length. Keep in mind your prefix values are divided by i, so a dip of one bracket is only worth about 1/n.",
+        "time": "10:40",
+        "replyTo": "2026-12-26-1002-swhitfield",
+        "sample": true,
+        "thanks": [
+          {
+            "github": "swhitfield",
+            "date": "2026-12-26",
+            "name": "Sam Whitfield"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-26-1158-swhitfield",
+        "name": "Sam Whitfield",
+        "github": "swhitfield",
+        "date": "2026-12-26",
+        "body": "@fandersson that was it!! I tried log n first, which helped but wasn't enough. n log n works on everything I've tried, up to length 5000. Is that the right rate, or did I get lucky?",
+        "time": "11:58",
+        "replyTo": "2026-12-26-1040-fandersson",
+        "sample": true
+      },
+      {
+        "id": "2026-12-26-1231-trivera",
+        "name": "Tomás Rivera",
+        "github": "trivera",
+        "date": "2026-12-26",
+        "body": "n log n is right for your setup. To put all but ε of the attention on the one position that matters, its score has to beat each of the other n − 1 by about log(n/ε). Your raw scores can differ by as little as 1/n, because the prefix values are divided by i, so the scale has to be about n · log(n/ε).\n\nIf the raw gap were a constant, log n alone would do.",
+        "time": "12:31",
+        "replyTo": "2026-12-26-1158-swhitfield",
+        "sample": true,
+        "thanks": [
+          {
+            "github": "nhaddad",
+            "date": "2026-12-26",
+            "name": "Noor Haddad"
+          },
+          {
+            "github": "swhitfield",
+            "date": "2026-12-26",
+            "name": "Sam Whitfield"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-26-1305-nhaddad",
+        "name": "Noor Haddad",
+        "github": "nhaddad",
+        "date": "2026-12-26",
+        "body": "Is this the same log n as in the precision discussion on the survey page? Sorry if that's a naive question",
+        "time": "13:05",
+        "replyTo": "2026-12-26-1231-trivera",
+        "sample": true
+      },
+      {
+        "id": "2026-12-26-1320-trivera",
+        "name": "Tomás Rivera",
+        "github": "trivera",
+        "date": "2026-12-26",
+        "body": "Not naive at all! They're cousins rather than the same thing. Here it's the size of a weight; over there it's a number of bits. They meet in the middle, though: a scale of n log n takes only about log n bits to write down, so this fix stays within log precision.",
+        "time": "13:20",
+        "replyTo": "2026-12-26-1305-nhaddad",
+        "sample": true
+      },
+      {
+        "id": "2026-12-26-1544-hsato",
+        "name": "Hana Sato",
+        "github": "hsato",
+        "date": "2026-12-26",
+        "body": "Would you be up for posting the notebook? The broken and fixed versions side by side would make a great exercise for the reading group.",
+        "time": "15:44",
+        "replyTo": "2026-12-26-1002-swhitfield",
+        "sample": true
+      },
+      {
+        "id": "2026-12-26-1610-swhitfield",
+        "name": "Sam Whitfield",
+        "github": "swhitfield",
+        "date": "2026-12-26",
+        "body": "Sure, I'll clean it up and post a link here this week 🙂",
+        "time": "16:10",
+        "replyTo": "2026-12-26-1544-hsato",
+        "sample": true
       }
     ],
     "transformers-learn-shortcuts": [
@@ -2221,69 +2510,111 @@ const offlinePaperArchive = {
         "body": "Related: \"The Illusion of State in State-Space Models\" (Merrill, Petty and Sabharwal, 2024) makes the same TC⁰ argument for state-space models and tests state tracking on permutation groups.",
         "replyTo": "2026-12-08-fandersson",
         "sample": true
+      },
+      {
+        "id": "2026-12-19-0021-tlindqvist",
+        "name": "theo",
+        "github": "tlindqvist",
+        "date": "2026-12-19",
+        "body": "Revisiting this one for our reading group, and it holds up really well 🙂 https://arxiv.org/abs/2210.10749\n\nThe headline: a transformer can simulate a semiautomaton for T steps with far fewer than T layers. O(log T) layers always suffice, and for solvable semiautomata a constant number does, using the Krohn–Rhodes decomposition. Has anyone gone through the Krohn–Rhodes construction in detail? It feels a lot more usable than the older \"transformers can simulate anything, given enough layers\" kind of result. Thanks!",
+        "time": "00:21",
+        "sample": true
+      },
+      {
+        "id": "2026-12-19-0045-trivera",
+        "name": "Tomás Rivera",
+        "github": "trivera",
+        "date": "2026-12-19",
+        "body": "Happy to talk about it! Just for the record, though, the deep ideas here are older than the paper.\n\nKrohn–Rhodes is from 1965. And Barrington's theorem (1989) is what makes the solvable/non-solvable split matter: the word problem for S5 is already NC¹-complete. Constant-depth transformers, under the usual precision assumptions, sit inside TC⁰, so a constant-depth construction for every semiautomaton would mean TC⁰ = NC¹.\n\nWhat the paper adds is connecting that theory to what gradient descent actually finds, which for me is the exciting part.",
+        "time": "00:45",
+        "replyTo": "2026-12-19-0021-tlindqvist",
+        "sample": true,
+        "thanks": [
+          {
+            "github": "tlindqvist",
+            "date": "2026-12-19",
+            "name": "theo"
+          },
+          {
+            "github": "swhitfield",
+            "date": "2026-12-21",
+            "name": "Sam Whitfield"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-20-0121-hsato",
+        "name": "Hana Sato",
+        "github": "hsato",
+        "date": "2026-12-20",
+        "body": "I second @trivera here. The algebra did the heavy lifting decades ago, and it's worth reading the paper with that lineage in mind. I'd add that their point about learned shortcuts being brittle out of distribution is the empirical side of the same story.\n\nIf anyone wants the circuit-complexity background, the survey on this site is a good place to start.",
+        "time": "01:21",
+        "replyTo": "2026-12-19-0045-trivera",
+        "sample": true
       }
     ]
   },
   "community": {
     "goal": {
       "title": "January goal",
-      "text": "Help us reach 60 comments by the end of January.",
-      "target": 60,
+      "text": "Help us reach 50 comments by the end of January.",
+      "target": 50,
+      "start": "2026-12-19",
       "deadline": "2027-01-31",
-      "current": 40
+      "current": 34
     },
     "papers": {
       "non-uniform-language-identification": 5,
       "songmae": 5,
-      "transformer-cookbook": 4,
+      "transformer-cookbook": 12,
       "attention-with-markov": 5,
-      "formal-languages-survey": 5,
-      "transformers-learn-shortcuts": 4,
+      "formal-languages-survey": 21,
+      "transformers-learn-shortcuts": 7,
       "regular-constrained-crfs": 6,
       "thinking-like-transformers": 6
     },
     "recent": [
       {
-        "paper": "regular-constrained-crfs",
-        "id": "2026-12-24-quietlemma",
-        "github": "quietlemma",
-        "name": "quietlemma",
-        "date": "2026-12-24"
-      },
-      {
-        "paper": "non-uniform-language-identification",
-        "id": "2026-12-23-rabebe",
-        "github": "rabebe",
-        "name": "Ruth Abebe",
-        "date": "2026-12-23"
-      },
-      {
-        "paper": "regular-constrained-crfs",
-        "id": "2026-12-22-rabebe",
-        "github": "rabebe",
-        "name": "Ruth Abebe",
-        "date": "2026-12-22"
-      },
-      {
-        "paper": "non-uniform-language-identification",
-        "id": "2026-12-21-swhitfield",
+        "paper": "transformer-cookbook",
+        "id": "2026-12-26-1610-swhitfield",
         "github": "swhitfield",
         "name": "Sam Whitfield",
-        "date": "2026-12-21"
+        "date": "2026-12-26"
       },
       {
-        "paper": "songmae",
-        "id": "2026-12-20-swhitfield",
-        "github": "swhitfield",
-        "name": "Sam Whitfield",
-        "date": "2026-12-20"
+        "paper": "transformer-cookbook",
+        "id": "2026-12-26-1544-hsato",
+        "github": "hsato",
+        "name": "Hana Sato",
+        "date": "2026-12-26"
       },
       {
-        "paper": "regular-constrained-crfs",
-        "id": "2026-12-20-swhitfield",
+        "paper": "transformer-cookbook",
+        "id": "2026-12-26-1320-trivera",
+        "github": "trivera",
+        "name": "Tomás Rivera",
+        "date": "2026-12-26"
+      },
+      {
+        "paper": "transformer-cookbook",
+        "id": "2026-12-26-1305-nhaddad",
+        "github": "nhaddad",
+        "name": "Noor Haddad",
+        "date": "2026-12-26"
+      },
+      {
+        "paper": "transformer-cookbook",
+        "id": "2026-12-26-1231-trivera",
+        "github": "trivera",
+        "name": "Tomás Rivera",
+        "date": "2026-12-26"
+      },
+      {
+        "paper": "transformer-cookbook",
+        "id": "2026-12-26-1158-swhitfield",
         "github": "swhitfield",
         "name": "Sam Whitfield",
-        "date": "2026-12-20"
+        "date": "2026-12-26"
       }
     ],
     "people": {
@@ -2297,6 +2628,17 @@ const offlinePaperArchive = {
             "date": "2026-12-24",
             "body": "Credit to the authors for posting the 2023 correction publicly and updating the arXiv version. I wish more papers did this.",
             "sample": true
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-1053-quietlemma",
+            "name": "quietlemma",
+            "date": "2026-12-23",
+            "body": "Why stop at sign versus margin? There seems to be a whole spectrum: constant margin, 1/poly(n) margin, 2^(-poly(n)) margin. I'd guess each could give a different class, the same way precision does. Is there a paper that lines those up?",
+            "time": "10:53",
+            "replyTo": "2026-12-22-0602-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
           },
           {
             "paper": "thinking-like-transformers",
@@ -2318,7 +2660,7 @@ const offlinePaperArchive = {
         "badges": [
           {
             "id": "conversation",
-            "count": 1
+            "count": 2
           },
           {
             "id": "opened",
@@ -2337,16 +2679,94 @@ const offlinePaperArchive = {
         "firstActive": "2026-12-03",
         "lastActive": "2026-12-24",
         "stats": {
-          "comments": 3,
-          "replies": 0,
-          "papers": 3,
+          "comments": 4,
+          "replies": 1,
+          "papers": 4,
           "thanksReceived": 0,
-          "thanksGiven": 0
+          "thanksGiven": 1
         }
       },
       "pnatarajan": {
         "github": "pnatarajan",
         "comments": [
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-1621-pnatarajan",
+            "name": "Priya Natarajan",
+            "date": "2026-12-23",
+            "body": "That's exactly the right question, and I don't know of one. If anyone does, please post it here. Either way, I'll add it to the cheat sheet as an open question.",
+            "time": "16:21",
+            "replyTo": "2026-12-23-1053-quietlemma",
+            "sample": true,
+            "replyToName": "quietlemma"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-0751-pnatarajan",
+            "name": "Priya Natarajan",
+            "date": "2026-12-23",
+            "body": "Fixed precision means the number of bits doesn't grow with the input: think 32 bits, forever. O(log n) precision means the number of bits can grow, slowly, with the input length n. In circuit terms, each number is a bundle of wires, and with log precision the bundles get wider as inputs get longer.\n\nThat matters because with about log n bits you can write down any count up to n exactly, so averaging attention can count. With a fixed number of bits, once n is large enough, 1/n rounds to zero and counting breaks.",
+            "time": "07:51",
+            "replyTo": "2026-12-23-0735-nhaddad",
+            "sample": true,
+            "thanks": [
+              {
+                "github": "nhaddad",
+                "date": "2026-12-23",
+                "name": "Noor Haddad"
+              }
+            ],
+            "replyToName": "Noor Haddad"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1603-pnatarajan",
+            "name": "Priya Natarajan",
+            "date": "2026-12-22",
+            "body": "Right, I meant uniform. Thanks, that's a useful sanity check.",
+            "time": "16:03",
+            "replyTo": "2026-12-22-1549-rabebe",
+            "sample": true,
+            "replyToName": "Ruth Abebe"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1442-pnatarajan",
+            "name": "Priya Natarajan",
+            "date": "2026-12-22",
+            "body": "Oh, that's a good point. So the rounding can do real work, not just add noise?",
+            "time": "14:42",
+            "replyTo": "2026-12-22-1425-mokafor",
+            "sample": true,
+            "replyToName": "Mira Okafor"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-0602-pnatarajan",
+            "name": "Priya Natarajan",
+            "date": "2026-12-22",
+            "body": "I wasn't sure where to post this, but this page seems right, since I could use some help.\n\nI reread the survey this week and finally understood something that had bugged me for a while: how PARITY can be both impossible and possible for transformers. Here's the longer version. It starts with perceptrons and ends with a question about what \"recognize\" should mean. 🧵\n\n**The impossibility results**\nHahn (2020) https://arxiv.org/abs/1906.06755 showed two things. With hard attention, a transformer can't recognize PARITY. With softmax attention, changing one input symbol changes the output by only O(1/n), so the model can't stay confidently right as inputs get longer. Hao, Angluin & Frank (2022) https://arxiv.org/abs/2204.06618 then put unique-hard-attention transformers inside AC⁰, and PARITY is famously not in AC⁰ (Furst, Saxe & Sipser 1984; Ajtai 1983).\n\n(Fun fact: parity was also the hard example in Minsky & Papert's Perceptrons, back in 1969.)\n\n**The possibility result**\nChiang & Cholak (2022) https://arxiv.org/abs/2202.12172 built a softmax transformer that does recognize PARITY, at every length. No contradiction with Hahn: the gap between its accept and reject outputs shrinks as n grows, just as the O(1/n) bound predicts. Adding layer normalization brings the gap back up to a constant, and layer norm is exactly the kind of component the bound doesn't cover.\n\n**So what actually differs?**\nThe survey's point, as I read it, is that results disagree because their assumptions do. For PARITY I count three:\n• attention: unique hard, average hard, or softmax\n• precision: fixed, O(log n), or unbounded\n• acceptance: does the output only need the right sign, or a margin that stays bounded away from 0?\nHahn's softmax result is about the third one, and Chiang & Cholak meet it only with layer norm.\n\n**Where I'd like help**\n(1) Is there a clean statement that softmax attention, with a constant margin and no layer norm, can't do PARITY at O(log n) precision? The O(1/n) argument handles exact arithmetic, but I'm not sure it survives rounding.\n(2) Merrill & Sabharwal (2023) https://arxiv.org/abs/2207.00729 put log-precision transformers in uniform TC⁰, and PARITY is in TC⁰, so the upper bound doesn't rule it out either. Is anything known in the other direction, i.e. a TC⁰ language that log-precision transformers provably can't recognize?\n\nFeedback very welcome. If this holds up, I'll turn it into a one-page cheat sheet for the reading group.",
+            "time": "06:02",
+            "featured": "Lays out why results about the same language disagree, then asks precise questions.",
+            "sample": true,
+            "thanks": [
+              {
+                "github": "nhaddad",
+                "date": "2026-12-23",
+                "name": "Noor Haddad"
+              },
+              {
+                "github": "quietlemma",
+                "date": "2026-12-23",
+                "name": "quietlemma"
+              },
+              {
+                "github": "tlindqvist",
+                "date": "2026-12-24",
+                "name": "theo"
+              }
+            ]
+          },
           {
             "paper": "non-uniform-language-identification",
             "id": "2026-12-19-pnatarajan",
@@ -2392,11 +2812,23 @@ const offlinePaperArchive = {
         ],
         "badges": [
           {
+            "id": "appreciated",
+            "count": 1
+          },
+          {
             "id": "conversation",
-            "count": 2
+            "count": 11
+          },
+          {
+            "id": "featured",
+            "count": 1
           },
           {
             "id": "opened",
+            "count": 1
+          },
+          {
+            "id": "welcome",
             "count": 1
           },
           {
@@ -2410,18 +2842,75 @@ const offlinePaperArchive = {
         "hasProfile": false,
         "sample": true,
         "firstActive": "2026-12-03",
-        "lastActive": "2026-12-19",
+        "lastActive": "2026-12-23",
         "stats": {
-          "comments": 5,
-          "replies": 1,
-          "papers": 5,
-          "thanksReceived": 0,
-          "thanksGiven": 1
+          "comments": 10,
+          "replies": 5,
+          "papers": 6,
+          "thanksReceived": 4,
+          "thanksGiven": 2
         }
       },
       "trivera": {
         "github": "trivera",
         "comments": [
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1320-trivera",
+            "name": "Tomás Rivera",
+            "date": "2026-12-26",
+            "body": "Not naive at all! They're cousins rather than the same thing. Here it's the size of a weight; over there it's a number of bits. They meet in the middle, though: a scale of n log n takes only about log n bits to write down, so this fix stays within log precision.",
+            "time": "13:20",
+            "replyTo": "2026-12-26-1305-nhaddad",
+            "sample": true,
+            "replyToName": "Noor Haddad"
+          },
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1231-trivera",
+            "name": "Tomás Rivera",
+            "date": "2026-12-26",
+            "body": "n log n is right for your setup. To put all but ε of the attention on the one position that matters, its score has to beat each of the other n − 1 by about log(n/ε). Your raw scores can differ by as little as 1/n, because the prefix values are divided by i, so the scale has to be about n · log(n/ε).\n\nIf the raw gap were a constant, log n alone would do.",
+            "time": "12:31",
+            "replyTo": "2026-12-26-1158-swhitfield",
+            "sample": true,
+            "thanks": [
+              {
+                "github": "nhaddad",
+                "date": "2026-12-26",
+                "name": "Noor Haddad"
+              },
+              {
+                "github": "swhitfield",
+                "date": "2026-12-26",
+                "name": "Sam Whitfield"
+              }
+            ],
+            "replyToName": "Sam Whitfield"
+          },
+          {
+            "paper": "transformers-learn-shortcuts",
+            "id": "2026-12-19-0045-trivera",
+            "name": "Tomás Rivera",
+            "date": "2026-12-19",
+            "body": "Happy to talk about it! Just for the record, though, the deep ideas here are older than the paper.\n\nKrohn–Rhodes is from 1965. And Barrington's theorem (1989) is what makes the solvable/non-solvable split matter: the word problem for S5 is already NC¹-complete. Constant-depth transformers, under the usual precision assumptions, sit inside TC⁰, so a constant-depth construction for every semiautomaton would mean TC⁰ = NC¹.\n\nWhat the paper adds is connecting that theory to what gradient descent actually finds, which for me is the exciting part.",
+            "time": "00:45",
+            "replyTo": "2026-12-19-0021-tlindqvist",
+            "sample": true,
+            "thanks": [
+              {
+                "github": "tlindqvist",
+                "date": "2026-12-19",
+                "name": "theo"
+              },
+              {
+                "github": "swhitfield",
+                "date": "2026-12-21",
+                "name": "Sam Whitfield"
+              }
+            ],
+            "replyToName": "theo"
+          },
           {
             "paper": "non-uniform-language-identification",
             "id": "2026-12-18-trivera",
@@ -2476,11 +2965,19 @@ const offlinePaperArchive = {
         ],
         "badges": [
           {
-            "id": "conversation",
+            "id": "appreciated",
             "count": 1
           },
           {
+            "id": "conversation",
+            "count": 3
+          },
+          {
             "id": "featured",
+            "count": 1
+          },
+          {
+            "id": "welcome",
             "count": 1
           },
           {
@@ -2494,18 +2991,49 @@ const offlinePaperArchive = {
         "hasProfile": false,
         "sample": true,
         "firstActive": "2026-12-06",
-        "lastActive": "2026-12-18",
+        "lastActive": "2026-12-26",
         "stats": {
-          "comments": 4,
-          "replies": 2,
-          "papers": 4,
-          "thanksReceived": 2,
+          "comments": 7,
+          "replies": 5,
+          "papers": 5,
+          "thanksReceived": 6,
           "thanksGiven": 1
         }
       },
       "swhitfield": {
         "github": "swhitfield",
         "comments": [
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1610-swhitfield",
+            "name": "Sam Whitfield",
+            "date": "2026-12-26",
+            "body": "Sure, I'll clean it up and post a link here this week 🙂",
+            "time": "16:10",
+            "replyTo": "2026-12-26-1544-hsato",
+            "sample": true,
+            "replyToName": "Hana Sato"
+          },
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1158-swhitfield",
+            "name": "Sam Whitfield",
+            "date": "2026-12-26",
+            "body": "@fandersson that was it!! I tried log n first, which helped but wasn't enough. n log n works on everything I've tried, up to length 5000. Is that the right rate, or did I get lucky?",
+            "time": "11:58",
+            "replyTo": "2026-12-26-1040-fandersson",
+            "sample": true,
+            "replyToName": "Felix Andersson"
+          },
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1002-swhitfield",
+            "name": "Sam Whitfield",
+            "date": "2026-12-26",
+            "body": "I wasn't sure where to post this, but I'm stuck and could use a hand.\n\nI'm hand-building the balanced-brackets recipe in PyTorch, with ordinary softmax attention in place of hard attention. It works on short strings, but somewhere past length 200 it starts accepting strings that aren't balanced, like ones where a prefix dips below zero and then recovers. What am I doing wrong?\n\nMy setup:\n• layer 1: uniform causal attention to get (#open − #close) / i at each position i\n• layer 2: attend to the position with the most negative prefix value, and check that it's ≥ 0\n• output: accept if layer 2 passes and the final value is 0",
+            "time": "10:02",
+            "sample": true
+          },
           {
             "paper": "non-uniform-language-identification",
             "id": "2026-12-21-swhitfield",
@@ -2553,6 +3081,10 @@ const offlinePaperArchive = {
         ],
         "badges": [
           {
+            "id": "conversation",
+            "count": 3
+          },
+          {
             "id": "wide-reader",
             "count": 1
           }
@@ -2563,13 +3095,13 @@ const offlinePaperArchive = {
         "hasProfile": false,
         "sample": true,
         "firstActive": "2026-12-11",
-        "lastActive": "2026-12-21",
+        "lastActive": "2026-12-26",
         "stats": {
-          "comments": 5,
-          "replies": 2,
-          "papers": 5,
+          "comments": 8,
+          "replies": 4,
+          "papers": 6,
           "thanksReceived": 0,
-          "thanksGiven": 1
+          "thanksGiven": 4
         }
       },
       "rabebe": {
@@ -2582,6 +3114,17 @@ const offlinePaperArchive = {
             "date": "2026-12-23",
             "body": "The theorems are clean, but the LLM motivation feels loose. The guarantees are worst case over every order of presentation, which is far from how training data arrive. I'd like a discussion of what changes if examples are drawn at random.",
             "sample": true
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1549-rabebe",
+            "name": "Ruth Abebe",
+            "date": "2026-12-22",
+            "body": "On (2), careful about which TC⁰. Against non-uniform TC⁰ the separation is easy: a transformer with fixed rational weights decides a decidable language, while non-uniform TC⁰ contains undecidable unary languages. Against uniform TC⁰ I don't know of a clean separation, but I might be behind. The literature moves fast.",
+            "time": "15:49",
+            "replyTo": "2026-12-22-0602-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
           },
           {
             "paper": "regular-constrained-crfs",
@@ -2610,6 +3153,10 @@ const offlinePaperArchive = {
         ],
         "badges": [
           {
+            "id": "conversation",
+            "count": 1
+          },
+          {
             "id": "opened",
             "count": 1
           },
@@ -2626,8 +3173,8 @@ const offlinePaperArchive = {
         "firstActive": "2026-12-01",
         "lastActive": "2026-12-23",
         "stats": {
-          "comments": 4,
-          "replies": 0,
+          "comments": 5,
+          "replies": 1,
           "papers": 4,
           "thanksReceived": 0,
           "thanksGiven": 1
@@ -2636,6 +3183,17 @@ const offlinePaperArchive = {
       "jmbeki": {
         "github": "jmbeki",
         "comments": [
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1326-jmbeki",
+            "name": "Jonah Mbeki",
+            "date": "2026-12-22",
+            "body": "Re the fun fact: Perceptrons is also often blamed for cooling interest in neural networks for years, so parity has a long history of ruining everyone's day 🙂",
+            "time": "13:26",
+            "replyTo": "2026-12-22-0602-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
+          },
           {
             "paper": "transformer-cookbook",
             "id": "2026-12-08-jmbeki",
@@ -2701,10 +3259,10 @@ const offlinePaperArchive = {
         "hasProfile": false,
         "sample": true,
         "firstActive": "2026-12-04",
-        "lastActive": "2026-12-08",
+        "lastActive": "2026-12-22",
         "stats": {
-          "comments": 4,
-          "replies": 0,
+          "comments": 5,
+          "replies": 1,
           "papers": 4,
           "thanksReceived": 2,
           "thanksGiven": 2
@@ -2713,6 +3271,46 @@ const offlinePaperArchive = {
       "mokafor": {
         "github": "mokafor",
         "comments": [
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-0851-mokafor",
+            "name": "Mira Okafor",
+            "date": "2026-12-23",
+            "body": "Pretty much! Attention averages over the input, which gives you k/n, the fraction of 1s. Telling k/n from (k+1)/n means resolving a difference of 1/n, and that takes about log n bits.",
+            "time": "08:51",
+            "replyTo": "2026-12-23-0820-nhaddad",
+            "sample": true,
+            "replyToName": "Noor Haddad"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1532-mokafor",
+            "name": "Mira Okafor",
+            "date": "2026-12-22",
+            "body": "Yes. With enough steps you can build something that behaves like hard attention. That's also why the survey treats precision as its own assumption rather than an implementation detail.",
+            "time": "15:32",
+            "replyTo": "2026-12-22-1442-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1425-mokafor",
+            "name": "Mira Okafor",
+            "date": "2026-12-22",
+            "body": "On (1): I don't think it carries over for free. Hahn's argument uses the fact that the exact model is Lipschitz: nudge one input, and the output moves a little. Once you round to O(log n) bits at every layer, the model isn't Lipschitz anymore. Rounding is a step function, and steps are what hard attention is made of.\n\nSo the clean version of the statement is about the exact real-valued model. For the rounded one, I'd want to see an actual proof before believing either answer.",
+            "time": "14:25",
+            "replyTo": "2026-12-22-0602-pnatarajan",
+            "sample": true,
+            "thanks": [
+              {
+                "github": "pnatarajan",
+                "date": "2026-12-22",
+                "name": "Priya Natarajan"
+              }
+            ],
+            "replyToName": "Priya Natarajan"
+          },
           {
             "paper": "transformer-cookbook",
             "id": "2026-12-18-mokafor",
@@ -2795,7 +3393,7 @@ const offlinePaperArchive = {
           },
           {
             "id": "conversation",
-            "count": 1
+            "count": 3
           },
           {
             "id": "featured",
@@ -2820,18 +3418,40 @@ const offlinePaperArchive = {
         "hasProfile": false,
         "sample": true,
         "firstActive": "2026-12-05",
-        "lastActive": "2026-12-18",
+        "lastActive": "2026-12-23",
         "stats": {
-          "comments": 5,
-          "replies": 2,
+          "comments": 8,
+          "replies": 5,
           "papers": 5,
-          "thanksReceived": 5,
+          "thanksReceived": 6,
           "thanksGiven": 1
         }
       },
       "hsato": {
         "github": "hsato",
         "comments": [
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1544-hsato",
+            "name": "Hana Sato",
+            "date": "2026-12-26",
+            "body": "Would you be up for posting the notebook? The broken and fixed versions side by side would make a great exercise for the reading group.",
+            "time": "15:44",
+            "replyTo": "2026-12-26-1002-swhitfield",
+            "sample": true,
+            "replyToName": "Sam Whitfield"
+          },
+          {
+            "paper": "transformers-learn-shortcuts",
+            "id": "2026-12-20-0121-hsato",
+            "name": "Hana Sato",
+            "date": "2026-12-20",
+            "body": "I second @trivera here. The algebra did the heavy lifting decades ago, and it's worth reading the paper with that lineage in mind. I'd add that their point about learned shortcuts being brittle out of distribution is the empirical side of the same story.\n\nIf anyone wants the circuit-complexity background, the survey on this site is a good place to start.",
+            "time": "01:21",
+            "replyTo": "2026-12-19-0045-trivera",
+            "sample": true,
+            "replyToName": "Tomás Rivera"
+          },
           {
             "paper": "formal-languages-survey",
             "id": "2026-12-12-hsato",
@@ -2886,6 +3506,10 @@ const offlinePaperArchive = {
         ],
         "badges": [
           {
+            "id": "conversation",
+            "count": 1
+          },
+          {
             "id": "opened",
             "count": 2
           },
@@ -2900,11 +3524,11 @@ const offlinePaperArchive = {
         "hasProfile": true,
         "sample": true,
         "firstActive": "2026-12-02",
-        "lastActive": "2026-12-12",
+        "lastActive": "2026-12-26",
         "stats": {
-          "comments": 5,
-          "replies": 2,
-          "papers": 4,
+          "comments": 7,
+          "replies": 4,
+          "papers": 5,
           "thanksReceived": 1,
           "thanksGiven": 2
         }
@@ -2912,6 +3536,35 @@ const offlinePaperArchive = {
       "fandersson": {
         "github": "fandersson",
         "comments": [
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1040-fandersson",
+            "name": "Felix Andersson",
+            "date": "2026-12-26",
+            "body": "My guess is layer 2. Softmax with a fixed scale doesn't pick out a single position, it averages. If one prefix dips to −1 and the rest are positive, that position gets only a small share of the weight, and the average still comes out ≥ 0. In a long string the bad position gets outvoted.\n\nTry multiplying the layer-2 scores by something that grows with the length. Keep in mind your prefix values are divided by i, so a dip of one bracket is only worth about 1/n.",
+            "time": "10:40",
+            "replyTo": "2026-12-26-1002-swhitfield",
+            "sample": true,
+            "thanks": [
+              {
+                "github": "swhitfield",
+                "date": "2026-12-26",
+                "name": "Sam Whitfield"
+              }
+            ],
+            "replyToName": "Sam Whitfield"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-22-1209-fandersson",
+            "name": "Felix Andersson",
+            "date": "2026-12-22",
+            "body": "I haven't read through all of this yet, but I think @mokafor has been thinking about margins for the reading group too.",
+            "time": "12:09",
+            "replyTo": "2026-12-22-0602-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
+          },
           {
             "paper": "transformer-cookbook",
             "id": "2026-12-15-fandersson",
@@ -2957,7 +3610,7 @@ const offlinePaperArchive = {
         "badges": [
           {
             "id": "conversation",
-            "count": 2
+            "count": 3
           },
           {
             "id": "featured",
@@ -2974,13 +3627,127 @@ const offlinePaperArchive = {
         "hasProfile": false,
         "sample": true,
         "firstActive": "2026-12-04",
-        "lastActive": "2026-12-15",
+        "lastActive": "2026-12-26",
+        "stats": {
+          "comments": 7,
+          "replies": 2,
+          "papers": 5,
+          "thanksReceived": 1,
+          "thanksGiven": 1
+        }
+      },
+      "nhaddad": {
+        "github": "nhaddad",
+        "comments": [
+          {
+            "paper": "transformer-cookbook",
+            "id": "2026-12-26-1305-nhaddad",
+            "name": "Noor Haddad",
+            "date": "2026-12-26",
+            "body": "Is this the same log n as in the precision discussion on the survey page? Sorry if that's a naive question",
+            "time": "13:05",
+            "replyTo": "2026-12-26-1231-trivera",
+            "sample": true,
+            "replyToName": "Tomás Rivera"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-0902-nhaddad",
+            "name": "Noor Haddad",
+            "date": "2026-12-23",
+            "body": "Ah ok, it's getting clearer 🙂",
+            "time": "09:02",
+            "replyTo": "2026-12-23-0851-mokafor",
+            "sample": true,
+            "replyToName": "Mira Okafor"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-0820-nhaddad",
+            "name": "Noor Haddad",
+            "date": "2026-12-23",
+            "body": "So is that why the Chiang & Cholak construction needs more bits as n grows? Because it has to tell k ones from k+1?",
+            "time": "08:20",
+            "replyTo": "2026-12-23-0751-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-0815-nhaddad",
+            "name": "Noor Haddad",
+            "date": "2026-12-23",
+            "body": "OHH ok, thank you!",
+            "time": "08:15",
+            "replyTo": "2026-12-23-0751-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
+          },
+          {
+            "paper": "formal-languages-survey",
+            "id": "2026-12-23-0735-nhaddad",
+            "name": "Noor Haddad",
+            "date": "2026-12-23",
+            "body": "What's the difference between fixed precision and O(log n) precision from the point of view of the circuit?\nJust trying to follow the conversation above",
+            "time": "07:35",
+            "replyTo": "2026-12-22-0602-pnatarajan",
+            "sample": true,
+            "replyToName": "Priya Natarajan"
+          }
+        ],
+        "badges": [
+          {
+            "id": "conversation",
+            "count": 3
+          }
+        ],
+        "name": "Noor Haddad",
+        "homepage": "",
+        "about": "",
+        "hasProfile": false,
+        "sample": true,
+        "firstActive": "2026-12-23",
+        "lastActive": "2026-12-26",
         "stats": {
           "comments": 5,
-          "replies": 0,
-          "papers": 5,
+          "replies": 5,
+          "papers": 2,
           "thanksReceived": 0,
-          "thanksGiven": 1
+          "thanksGiven": 3
+        }
+      },
+      "tlindqvist": {
+        "github": "tlindqvist",
+        "comments": [
+          {
+            "paper": "transformers-learn-shortcuts",
+            "id": "2026-12-19-0021-tlindqvist",
+            "name": "theo",
+            "date": "2026-12-19",
+            "body": "Revisiting this one for our reading group, and it holds up really well 🙂 https://arxiv.org/abs/2210.10749\n\nThe headline: a transformer can simulate a semiautomaton for T steps with far fewer than T layers. O(log T) layers always suffice, and for solvable semiautomata a constant number does, using the Krohn–Rhodes decomposition. Has anyone gone through the Krohn–Rhodes construction in detail? It feels a lot more usable than the older \"transformers can simulate anything, given enough layers\" kind of result. Thanks!",
+            "time": "00:21",
+            "sample": true
+          }
+        ],
+        "badges": [
+          {
+            "id": "conversation",
+            "count": 1
+          }
+        ],
+        "name": "theo",
+        "homepage": "",
+        "about": "",
+        "hasProfile": false,
+        "sample": true,
+        "firstActive": "2026-12-19",
+        "lastActive": "2026-12-19",
+        "stats": {
+          "comments": 1,
+          "replies": 0,
+          "papers": 1,
+          "thanksReceived": 0,
+          "thanksGiven": 2
         }
       }
     }

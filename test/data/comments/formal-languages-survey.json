@@ -59,6 +59,197 @@
       "date": "2026-12-14",
       "body": "I wish the survey said more about learnability. Readers often take \"expressible\" to mean \"will be learned\", and a short section on that gap, even just pointers, would prevent a common misreading.",
       "sample": true
+    },
+    {
+      "id": "2026-12-22-0602-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-22",
+      "body": "I wasn't sure where to post this, but this page seems right, since I could use some help.\n\nI reread the survey this week and finally understood something that had bugged me for a while: how PARITY can be both impossible and possible for transformers. Here's the longer version. It starts with perceptrons and ends with a question about what \"recognize\" should mean. 🧵\n\n**The impossibility results**\nHahn (2020) https://arxiv.org/abs/1906.06755 showed two things. With hard attention, a transformer can't recognize PARITY. With softmax attention, changing one input symbol changes the output by only O(1/n), so the model can't stay confidently right as inputs get longer. Hao, Angluin & Frank (2022) https://arxiv.org/abs/2204.06618 then put unique-hard-attention transformers inside AC⁰, and PARITY is famously not in AC⁰ (Furst, Saxe & Sipser 1984; Ajtai 1983).\n\n(Fun fact: parity was also the hard example in Minsky & Papert's Perceptrons, back in 1969.)\n\n**The possibility result**\nChiang & Cholak (2022) https://arxiv.org/abs/2202.12172 built a softmax transformer that does recognize PARITY, at every length. No contradiction with Hahn: the gap between its accept and reject outputs shrinks as n grows, just as the O(1/n) bound predicts. Adding layer normalization brings the gap back up to a constant, and layer norm is exactly the kind of component the bound doesn't cover.\n\n**So what actually differs?**\nThe survey's point, as I read it, is that results disagree because their assumptions do. For PARITY I count three:\n• attention: unique hard, average hard, or softmax\n• precision: fixed, O(log n), or unbounded\n• acceptance: does the output only need the right sign, or a margin that stays bounded away from 0?\nHahn's softmax result is about the third one, and Chiang & Cholak meet it only with layer norm.\n\n**Where I'd like help**\n(1) Is there a clean statement that softmax attention, with a constant margin and no layer norm, can't do PARITY at O(log n) precision? The O(1/n) argument handles exact arithmetic, but I'm not sure it survives rounding.\n(2) Merrill & Sabharwal (2023) https://arxiv.org/abs/2207.00729 put log-precision transformers in uniform TC⁰, and PARITY is in TC⁰, so the upper bound doesn't rule it out either. Is anything known in the other direction, i.e. a TC⁰ language that log-precision transformers provably can't recognize?\n\nFeedback very welcome. If this holds up, I'll turn it into a one-page cheat sheet for the reading group.",
+      "time": "06:02",
+      "featured": "Lays out why results about the same language disagree, then asks precise questions.",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "nhaddad",
+          "date": "2026-12-23",
+          "name": "Noor Haddad"
+        },
+        {
+          "github": "quietlemma",
+          "date": "2026-12-23",
+          "name": "quietlemma"
+        },
+        {
+          "github": "tlindqvist",
+          "date": "2026-12-24",
+          "name": "theo"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-1209-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-22",
+      "body": "I haven't read through all of this yet, but I think @mokafor has been thinking about margins for the reading group too.",
+      "time": "12:09",
+      "replyTo": "2026-12-22-0602-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-22-1326-jmbeki",
+      "name": "Jonah Mbeki",
+      "github": "jmbeki",
+      "date": "2026-12-22",
+      "body": "Re the fun fact: Perceptrons is also often blamed for cooling interest in neural networks for years, so parity has a long history of ruining everyone's day 🙂",
+      "time": "13:26",
+      "replyTo": "2026-12-22-0602-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-22-1425-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-22",
+      "body": "On (1): I don't think it carries over for free. Hahn's argument uses the fact that the exact model is Lipschitz: nudge one input, and the output moves a little. Once you round to O(log n) bits at every layer, the model isn't Lipschitz anymore. Rounding is a step function, and steps are what hard attention is made of.\n\nSo the clean version of the statement is about the exact real-valued model. For the rounded one, I'd want to see an actual proof before believing either answer.",
+      "time": "14:25",
+      "replyTo": "2026-12-22-0602-pnatarajan",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "pnatarajan",
+          "date": "2026-12-22",
+          "name": "Priya Natarajan"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-1442-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-22",
+      "body": "Oh, that's a good point. So the rounding can do real work, not just add noise?",
+      "time": "14:42",
+      "replyTo": "2026-12-22-1425-mokafor",
+      "sample": true
+    },
+    {
+      "id": "2026-12-22-1532-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-22",
+      "body": "Yes. With enough steps you can build something that behaves like hard attention. That's also why the survey treats precision as its own assumption rather than an implementation detail.",
+      "time": "15:32",
+      "replyTo": "2026-12-22-1442-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-22-1549-rabebe",
+      "name": "Ruth Abebe",
+      "github": "rabebe",
+      "date": "2026-12-22",
+      "body": "On (2), careful about which TC⁰. Against non-uniform TC⁰ the separation is easy: a transformer with fixed rational weights decides a decidable language, while non-uniform TC⁰ contains undecidable unary languages. Against uniform TC⁰ I don't know of a clean separation, but I might be behind. The literature moves fast.",
+      "time": "15:49",
+      "replyTo": "2026-12-22-0602-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-22-1603-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-22",
+      "body": "Right, I meant uniform. Thanks, that's a useful sanity check.",
+      "time": "16:03",
+      "replyTo": "2026-12-22-1549-rabebe",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-0735-nhaddad",
+      "name": "Noor Haddad",
+      "github": "nhaddad",
+      "date": "2026-12-23",
+      "body": "What's the difference between fixed precision and O(log n) precision from the point of view of the circuit?\nJust trying to follow the conversation above",
+      "time": "07:35",
+      "replyTo": "2026-12-22-0602-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-0751-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-23",
+      "body": "Fixed precision means the number of bits doesn't grow with the input: think 32 bits, forever. O(log n) precision means the number of bits can grow, slowly, with the input length n. In circuit terms, each number is a bundle of wires, and with log precision the bundles get wider as inputs get longer.\n\nThat matters because with about log n bits you can write down any count up to n exactly, so averaging attention can count. With a fixed number of bits, once n is large enough, 1/n rounds to zero and counting breaks.",
+      "time": "07:51",
+      "replyTo": "2026-12-23-0735-nhaddad",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "nhaddad",
+          "date": "2026-12-23",
+          "name": "Noor Haddad"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-0815-nhaddad",
+      "name": "Noor Haddad",
+      "github": "nhaddad",
+      "date": "2026-12-23",
+      "body": "OHH ok, thank you!",
+      "time": "08:15",
+      "replyTo": "2026-12-23-0751-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-0820-nhaddad",
+      "name": "Noor Haddad",
+      "github": "nhaddad",
+      "date": "2026-12-23",
+      "body": "So is that why the Chiang & Cholak construction needs more bits as n grows? Because it has to tell k ones from k+1?",
+      "time": "08:20",
+      "replyTo": "2026-12-23-0751-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-0851-mokafor",
+      "name": "Mira Okafor",
+      "github": "mokafor",
+      "date": "2026-12-23",
+      "body": "Pretty much! Attention averages over the input, which gives you k/n, the fraction of 1s. Telling k/n from (k+1)/n means resolving a difference of 1/n, and that takes about log n bits.",
+      "time": "08:51",
+      "replyTo": "2026-12-23-0820-nhaddad",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-0902-nhaddad",
+      "name": "Noor Haddad",
+      "github": "nhaddad",
+      "date": "2026-12-23",
+      "body": "Ah ok, it's getting clearer 🙂",
+      "time": "09:02",
+      "replyTo": "2026-12-23-0851-mokafor",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-1053-quietlemma",
+      "name": "quietlemma",
+      "github": "quietlemma",
+      "date": "2026-12-23",
+      "body": "Why stop at sign versus margin? There seems to be a whole spectrum: constant margin, 1/poly(n) margin, 2^(-poly(n)) margin. I'd guess each could give a different class, the same way precision does. Is there a paper that lines those up?",
+      "time": "10:53",
+      "replyTo": "2026-12-22-0602-pnatarajan",
+      "sample": true
+    },
+    {
+      "id": "2026-12-23-1621-pnatarajan",
+      "name": "Priya Natarajan",
+      "github": "pnatarajan",
+      "date": "2026-12-23",
+      "body": "That's exactly the right question, and I don't know of one. If anyone does, please post it here. Either way, I'll add it to the cheat sheet as an open question.",
+      "time": "16:21",
+      "replyTo": "2026-12-23-1053-quietlemma",
+      "sample": true
     }
   ]
 }

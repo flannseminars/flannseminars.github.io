@@ -41,6 +41,47 @@
       "body": "Related: \"The Illusion of State in State-Space Models\" (Merrill, Petty and Sabharwal, 2024) makes the same TC⁰ argument for state-space models and tests state tracking on permutation groups.",
       "replyTo": "2026-12-08-fandersson",
       "sample": true
+    },
+    {
+      "id": "2026-12-19-0021-tlindqvist",
+      "name": "theo",
+      "github": "tlindqvist",
+      "date": "2026-12-19",
+      "body": "Revisiting this one for our reading group, and it holds up really well 🙂 https://arxiv.org/abs/2210.10749\n\nThe headline: a transformer can simulate a semiautomaton for T steps with far fewer than T layers. O(log T) layers always suffice, and for solvable semiautomata a constant number does, using the Krohn–Rhodes decomposition. Has anyone gone through the Krohn–Rhodes construction in detail? It feels a lot more usable than the older \"transformers can simulate anything, given enough layers\" kind of result. Thanks!",
+      "time": "00:21",
+      "sample": true
+    },
+    {
+      "id": "2026-12-19-0045-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-19",
+      "body": "Happy to talk about it! Just for the record, though, the deep ideas here are older than the paper.\n\nKrohn–Rhodes is from 1965. And Barrington's theorem (1989) is what makes the solvable/non-solvable split matter: the word problem for S5 is already NC¹-complete. Constant-depth transformers, under the usual precision assumptions, sit inside TC⁰, so a constant-depth construction for every semiautomaton would mean TC⁰ = NC¹.\n\nWhat the paper adds is connecting that theory to what gradient descent actually finds, which for me is the exciting part.",
+      "time": "00:45",
+      "replyTo": "2026-12-19-0021-tlindqvist",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "tlindqvist",
+          "date": "2026-12-19",
+          "name": "theo"
+        },
+        {
+          "github": "swhitfield",
+          "date": "2026-12-21",
+          "name": "Sam Whitfield"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-0121-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-20",
+      "body": "I second @trivera here. The algebra did the heavy lifting decades ago, and it's worth reading the paper with that lineage in mind. I'd add that their point about learned shortcuts being brittle out of distribution is the empirical side of the same story.\n\nIf anyone wants the circuit-complexity background, the survey on this site is a good place to start.",
+      "time": "01:21",
+      "replyTo": "2026-12-19-0045-trivera",
+      "sample": true
     }
   ]
 }

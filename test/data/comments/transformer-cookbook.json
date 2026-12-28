@@ -32,6 +32,104 @@
       "date": "2026-12-18",
       "body": "This pairs well with Thinking Like Transformers on this site. Many recipes have a natural RASP counterpart, and compiling them with Tracr would be a nice exercise for a reading group.",
       "sample": true
+    },
+    {
+      "id": "2026-12-26-1002-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-26",
+      "body": "I wasn't sure where to post this, but I'm stuck and could use a hand.\n\nI'm hand-building the balanced-brackets recipe in PyTorch, with ordinary softmax attention in place of hard attention. It works on short strings, but somewhere past length 200 it starts accepting strings that aren't balanced, like ones where a prefix dips below zero and then recovers. What am I doing wrong?\n\nMy setup:\n• layer 1: uniform causal attention to get (#open − #close) / i at each position i\n• layer 2: attend to the position with the most negative prefix value, and check that it's ≥ 0\n• output: accept if layer 2 passes and the final value is 0",
+      "time": "10:02",
+      "sample": true
+    },
+    {
+      "id": "2026-12-26-1040-fandersson",
+      "name": "Felix Andersson",
+      "github": "fandersson",
+      "date": "2026-12-26",
+      "body": "My guess is layer 2. Softmax with a fixed scale doesn't pick out a single position, it averages. If one prefix dips to −1 and the rest are positive, that position gets only a small share of the weight, and the average still comes out ≥ 0. In a long string the bad position gets outvoted.\n\nTry multiplying the layer-2 scores by something that grows with the length. Keep in mind your prefix values are divided by i, so a dip of one bracket is only worth about 1/n.",
+      "time": "10:40",
+      "replyTo": "2026-12-26-1002-swhitfield",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "swhitfield",
+          "date": "2026-12-26",
+          "name": "Sam Whitfield"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-1158-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-26",
+      "body": "@fandersson that was it!! I tried log n first, which helped but wasn't enough. n log n works on everything I've tried, up to length 5000. Is that the right rate, or did I get lucky?",
+      "time": "11:58",
+      "replyTo": "2026-12-26-1040-fandersson",
+      "sample": true
+    },
+    {
+      "id": "2026-12-26-1231-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-26",
+      "body": "n log n is right for your setup. To put all but ε of the attention on the one position that matters, its score has to beat each of the other n − 1 by about log(n/ε). Your raw scores can differ by as little as 1/n, because the prefix values are divided by i, so the scale has to be about n · log(n/ε).\n\nIf the raw gap were a constant, log n alone would do.",
+      "time": "12:31",
+      "replyTo": "2026-12-26-1158-swhitfield",
+      "sample": true,
+      "thanks": [
+        {
+          "github": "nhaddad",
+          "date": "2026-12-26",
+          "name": "Noor Haddad"
+        },
+        {
+          "github": "swhitfield",
+          "date": "2026-12-26",
+          "name": "Sam Whitfield"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-1305-nhaddad",
+      "name": "Noor Haddad",
+      "github": "nhaddad",
+      "date": "2026-12-26",
+      "body": "Is this the same log n as in the precision discussion on the survey page? Sorry if that's a naive question",
+      "time": "13:05",
+      "replyTo": "2026-12-26-1231-trivera",
+      "sample": true
+    },
+    {
+      "id": "2026-12-26-1320-trivera",
+      "name": "Tomás Rivera",
+      "github": "trivera",
+      "date": "2026-12-26",
+      "body": "Not naive at all! They're cousins rather than the same thing. Here it's the size of a weight; over there it's a number of bits. They meet in the middle, though: a scale of n log n takes only about log n bits to write down, so this fix stays within log precision.",
+      "time": "13:20",
+      "replyTo": "2026-12-26-1305-nhaddad",
+      "sample": true
+    },
+    {
+      "id": "2026-12-26-1544-hsato",
+      "name": "Hana Sato",
+      "github": "hsato",
+      "date": "2026-12-26",
+      "body": "Would you be up for posting the notebook? The broken and fixed versions side by side would make a great exercise for the reading group.",
+      "time": "15:44",
+      "replyTo": "2026-12-26-1002-swhitfield",
+      "sample": true
+    },
+    {
+      "id": "2026-12-26-1610-swhitfield",
+      "name": "Sam Whitfield",
+      "github": "swhitfield",
+      "date": "2026-12-26",
+      "body": "Sure, I'll clean it up and post a link here this week 🙂",
+      "time": "16:10",
+      "replyTo": "2026-12-26-1544-hsato",
+      "sample": true
     }
   ]
 }

@@ -24,7 +24,8 @@ BUNDLE_NAME = "paper-archive-offline.js"
 SLUG = re.compile(r"[a-zA-Z0-9_-]+")
 GITHUB_USER = re.compile(r"[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}")
 DATE = re.compile(r"\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])")
-COMMENT_KEYS = {"name", "github", "date", "reply_to", "featured", "sample"}
+TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
+COMMENT_KEYS = {"name", "github", "date", "time", "reply_to", "featured", "sample"}
 THANKS_KEYS = {"github", "date", "sample"}
 PROFILE_KEYS = {"name", "homepage", "sample"}
 RECENT_COUNT = 6
@@ -58,6 +59,11 @@ def parse_file(path, keys):
     return header, match[2].strip("\n").rstrip()
 
 
+def comment_order(comment):
+    """Oldest first. The time, in UTC, is optional, so comments without one come first that day."""
+    return comment["date"], comment.get("time", ""), comment["id"]
+
+
 def is_sample(header):
     return header.get("sample", "").lower() == "true"
 
@@ -69,6 +75,10 @@ def parse_comment(path):
     github = header["github"]
     comment = {"id": path.stem, "name": header.get("name") or github, "github": github,
                "date": header["date"], "body": body}
+    if header.get("time"):
+        if not TIME.fullmatch(header["time"]):
+            raise ValueError(f"{path}: time must be HH:MM, in UTC")
+        comment["time"] = header["time"]
     if header.get("reply_to"):
         comment["replyTo"] = header["reply_to"]
     # Organizers add `featured: why it stands out` when they feature a comment.
@@ -94,7 +104,7 @@ def load_comments(directory):
     for comment in comments:
         if comment.get("replyTo") and comment["replyTo"] not in ids:
             raise ValueError(f"{directory / (comment['id'] + '.md')}: reply_to names no comment on this paper")
-    comments.sort(key=lambda comment: (comment["date"], comment["id"]))
+    comments.sort(key=comment_order)
     return comments
 
 
@@ -151,7 +161,7 @@ def build_community(papers, comments, profiles, goal):
         return people[key]
 
     everything = sorted(((paper, comment) for paper, items in comments.items() for comment in items),
-                        key=lambda pair: (pair[1]["date"], pair[1]["id"]))
+                        key=lambda pair: comment_order(pair[1]))
     first_comment = {}
     for paper, comment in everything:
         first_comment.setdefault(comment["github"].lower(), (paper, comment["id"]))
@@ -182,7 +192,7 @@ def build_community(papers, comments, profiles, goal):
 
     for key, profile in people.items():
         own = profile["comments"]
-        own.sort(key=lambda entry: (entry["date"], entry["id"]), reverse=True)
+        own.sort(key=comment_order, reverse=True)
         thanked_by = {t["github"].lower() for entry in own for t in entry.get("thanks", [])}
         papers_discussed = {entry["paper"] for entry in own}
         if len(papers_discussed) >= WIDE_READER_PAPERS:
@@ -220,7 +230,9 @@ def build_community(papers, comments, profiles, goal):
               for paper, comment in reversed(everything[-RECENT_COUNT:])]
     counts = {paper["id"]: len(comments.get(paper["id"], [])) for paper in papers}
     if goal:
-        goal = {**goal, "current": len(everything)}
+        # Only comments from the start date on count toward the goal.
+        start = goal.get("start", "")
+        goal = {**goal, "current": sum(1 for _, comment in everything if comment["date"] >= start)}
     return {"goal": goal, "papers": counts, "recent": recent, "people": people}
 
 
@@ -234,6 +246,10 @@ def load_goal(data):
     if not DATE.fullmatch(goal.get("deadline", "")):
         raise ValueError(f"{path}: deadline must be YYYY-MM-DD")
     Date.fromisoformat(goal["deadline"])
+    if "start" in goal:
+        if not DATE.fullmatch(goal["start"]) or goal["start"] > goal["deadline"]:
+            raise ValueError(f"{path}: start must be YYYY-MM-DD, no later than the deadline")
+        Date.fromisoformat(goal["start"])
     if not goal.get("title") or not goal.get("text"):
         raise ValueError(f"{path}: give a title and a text")
     return goal

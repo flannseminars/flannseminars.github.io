@@ -103,12 +103,89 @@ const paperComments = (() => {
             .map(part => String(part).padStart(2, "0")).join("-");
     }
 
+    // Comments record the date and time in UTC, so a thread reads in order wherever people are.
+    function utcNow() {
+        const [date, time] = new Date().toISOString().split("T");
+        return {date, time: time.slice(0, 5)};
+    }
+
+    function pad(number) {
+        return String(number).padStart(2, "0");
+    }
+
+    // Shown in the reader's own time zone, with the UTC original on hover.
+    function commentTime(comment) {
+        if (!comment.time) return {text: comment.date, title: ""};
+        const moment = new Date(`${comment.date}T${comment.time}:00Z`);
+        const text = `${moment.getFullYear()}-${pad(moment.getMonth() + 1)}-${pad(moment.getDate())} ` +
+            `${pad(moment.getHours())}:${pad(moment.getMinutes())}`;
+        return {text, title: `${comment.date} ${comment.time} UTC`};
+    }
+
+    // Links, @mentions of people in the thread, and **bold** text. Everything else stays plain text.
+    const inlinePattern = /\*\*([^*\n]+)\*\*|(https?:\/\/[^\s<>"]+)|(?<![\w@/.])@([a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38})/gi;
+
+    function richText(text, people) {
+        const fragment = document.createDocumentFragment();
+        let last = 0;
+        for (const match of text.matchAll(inlinePattern)) {
+            let [whole, bold, url, handle] = match;
+            let end = match.index + whole.length;
+            if (url) {
+                // A sentence's closing punctuation is rarely part of the address.
+                const trimmed = url.replace(/[.,;:!?'"]+$/, "").replace(/\)$/, tail => url.includes("(") ? tail : "");
+                end -= url.length - trimmed.length;
+                url = trimmed;
+            }
+            fragment.append(text.slice(last, match.index));
+            if (bold) {
+                fragment.append(element("strong", null, bold));
+            } else if (url) {
+                fragment.append(externalLink(url, url));
+            } else if (people.has(handle.toLowerCase())) {
+                const mention = link("@" + handle, profileUrl(people.get(handle.toLowerCase())));
+                mention.className = "comment-mention";
+                fragment.append(mention);
+            } else {
+                fragment.append("@" + handle);
+            }
+            last = end;
+        }
+        fragment.append(text.slice(last));
+        return fragment;
+    }
+
+    // Long posts start folded so the rest of the thread stays in view.
+    const foldLength = 1200;
+    const foldLines = 16;
+    let foldedCount = 0;
+
+    function commentBody(comment, people) {
+        const body = element("div", "comment-body");
+        body.append(richText(comment.body, people));
+        if (comment.body.length <= foldLength && comment.body.split("\n").length <= foldLines) return [body];
+        // A profile can show the same comment twice, so the id is not derived from the comment.
+        body.id = "comment-body-" + ++foldedCount;
+        body.classList.add("comment-body-folded");
+        const toggle = element("button", "comment-action comment-more", "Show more");
+        toggle.type = "button";
+        toggle.setAttribute("aria-controls", body.id);
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", () => {
+            const folded = body.classList.toggle("comment-body-folded");
+            toggle.textContent = folded ? "Show more" : "Show less";
+            toggle.setAttribute("aria-expanded", String(!folded));
+        });
+        return [body, toggle];
+    }
+
     function header(lines) {
         return ["---", ...lines, "---", ""].join("\n");
     }
 
-    function commentFile({name, github, date, replyTo, body}) {
+    function commentFile({name, github, date, time, replyTo, body}) {
         const lines = ["name: " + name, "github: " + github, "date: " + date];
+        if (time) lines.push("time: " + time);
         if (replyTo) lines.push("reply_to: " + replyTo);
         return header(lines) + "\n" + body + "\n";
     }
@@ -158,7 +235,7 @@ const paperComments = (() => {
         return form;
     }
 
-    function renderComment(paper, comment, onReply) {
+    function renderComment(paper, comment, parent, people, onReply) {
         const item = element("article", "community-comment");
         item.id = "comment-" + comment.id;
         const top = element("header", "comment-header");
@@ -173,11 +250,21 @@ const paperComments = (() => {
             ? Object.assign(link("@" + comment.github, profileUrl(comment.github)), {className: "comment-name"})
             : githubHandle(comment));
         const meta = element("span", "comment-meta");
-        meta.append(link(comment.date, "#" + item.id));
+        const when = commentTime(comment);
+        const permalink = link(when.text, "#" + item.id);
+        if (when.title) permalink.title = when.title;
+        meta.append(permalink);
         if (comment.featured) meta.append(" · ", element("span", "comment-featured-label", "Featured"));
         if (comment.sample) meta.append(" · ", element("span", "comment-sample", "Sample comment"));
         top.append(avatar(comment), byline, meta);
-        item.append(top, element("div", "comment-body", comment.body));
+        item.append(top);
+        // Replies sit one level deep, so a reply to a reply says whom it answers.
+        if (parent) {
+            const context = element("p", "comment-reply-to");
+            context.append("Replying to ", link(parent.name, "#comment-" + parent.id));
+            item.append(context);
+        }
+        item.append(...commentBody(comment, people));
 
         if (comment.featured) {
             const note = element("p", "comment-featured-note");
@@ -209,22 +296,37 @@ const paperComments = (() => {
         return item;
     }
 
+    // A conversation can run to dozens of replies, so every reply to a comment, however indirect,
+    // is listed once under the comment that started it, oldest first.
     function renderThread(paper, comments, onReply) {
         const list = element("div", "comment-list");
-        const items = new Map(comments.map(comment => [comment.id, renderComment(paper, comment, onReply)]));
+        const byId = new Map(comments.map(comment => [comment.id, comment]));
+        const people = new Map(comments.map(comment => [comment.github.toLowerCase(), comment.github]));
+        function root(comment) {
+            const seen = new Set();
+            while (byId.has(comment.replyTo) && !seen.has(comment.id)) {
+                seen.add(comment.id);
+                comment = byId.get(comment.replyTo);
+            }
+            return comment;
+        }
+        const items = new Map();
         const replyLists = new Map();
         for (const comment of comments) {
-            const parent = items.get(comment.replyTo);
-            if (!parent) {
-                list.append(items.get(comment.id));
+            const start = root(comment);
+            const parent = byId.get(comment.replyTo);
+            const item = renderComment(paper, comment, parent && parent !== start ? parent : null, people, onReply);
+            items.set(comment.id, item);
+            if (start === comment) {
+                list.append(item);
                 continue;
             }
-            if (!replyLists.has(comment.replyTo)) {
+            if (!replyLists.has(start.id)) {
                 const replies = element("div", "comment-replies");
-                parent.append(replies);
-                replyLists.set(comment.replyTo, replies);
+                items.get(start.id).append(replies);
+                replyLists.set(start.id, replies);
             }
-            replyLists.get(comment.replyTo).append(items.get(comment.id));
+            replyLists.get(start.id).append(item);
         }
         return list;
     }
@@ -273,7 +375,8 @@ const paperComments = (() => {
             replyLine,
             field("Name", name, "Shown with your comment. Leave it blank to show only your username."),
             field("GitHub username", github, "Submit from this account. Your comment links to its profile."),
-            field("Comment", body, "Plain text. Line breaks are kept."),
+            field("Comment", body, "Plain text. Line breaks are kept and links work. Write **bold** for emphasis, " +
+                "and @username to mention someone in this discussion."),
             element("p", "comment-hint", "GitHub opens a new file containing your comment. Sign in, " +
                 "propose the change, then open the pull request. Your comment appears here after an " +
                 "organizer reviews and merges it. Merged comments stay in the repository's history, " +
@@ -303,14 +406,14 @@ const paperComments = (() => {
             if (!form.reportValidity()) return;
             rememberUser(username);
 
-            const date = today();
+            const {date, time} = utcNow();
             // The date, username and a random suffix keep each comment in its own file.
             const id = `${date}-${username.toLowerCase()}-${Math.random().toString(36).slice(2, 6)}`;
             const path = `data/comments/${paper.id}/${id}.md`;
             const text = commentFile({
                 // A line break would end the header line, so the name stays on one line.
                 name: name.value.replace(/\s+/g, " ").trim() || username,
-                github: username, date, replyTo,
+                github: username, date, time, replyTo,
                 body: body.value.replace(/\r\n?/g, "\n").replace(/\s+$/, ""),
             });
             const prefilled = newFileLink(path, text);
@@ -356,6 +459,6 @@ const paperComments = (() => {
         section.append(form);
     }
 
-    return {renderComments, commentFile, newFileLink, editFileLink, avatar, githubHandle, profileUrl, thanksList,
+    return {renderComments, commentBody, commentTime, commentFile, newFileLink, editFileLink, avatar, githubHandle, profileUrl, thanksList,
         commentUrl, externalLink, header};
 })();

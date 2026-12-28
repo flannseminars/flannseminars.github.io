@@ -209,6 +209,29 @@
     overflow-wrap: anywhere;
 }
 
+.comment-body-folded {
+    max-height: 16em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.article .comment-more {
+    display: block;
+    margin: 0 0 .2em calc(32px + .6em);
+    font-size: .92em;
+}
+
+.article .comment-reply-to {
+    margin: .3em 0 0 calc(32px + .6em);
+    color: #54595d;
+    font-size: .88em;
+}
+
+.comment-mention {
+    font-weight: bold;
+}
+
 /* Prefixed with .article to outrank the site's own paragraph margins. */
 .article .comment-featured-note,
 .article .comment-thanks,
@@ -532,6 +555,7 @@
 }
 
 .profile-comment .comment-body,
+.article .profile-comment .comment-more,
 .article .profile-comment .comment-featured-note,
 .article .profile-comment .comment-thanks {
     margin-left: 0;
@@ -564,6 +588,8 @@
     }
 
     .comment-body,
+    .article .comment-more,
+    .article .comment-reply-to,
     .article .comment-featured-note,
     .article .comment-thanks,
     .article .comment-actions,

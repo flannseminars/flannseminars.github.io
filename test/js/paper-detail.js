@@ -103,7 +103,8 @@ const paperDetail = (() => {
             }
             status.append(" · ", link("OpenReview comment terms", "https://openreview.net/legal/terms"));
         } catch {
-            status.textContent = "A local copy of this discussion is unavailable. Use the forum link above to read or reply.";
+            // Without a local copy there is nothing to show here; the forum link above still works.
+            section.remove();
         }
     }
 
@@ -120,17 +121,20 @@ const paperDetail = (() => {
         const actions = element("p", "discussion-actions");
         if (paper.openreview) actions.append(link("Discuss on OpenReview", forumUrl));
         if (arxivId) actions.append(link("Discuss on alphaXiv", "https://www.alphaxiv.org/abs/" + arxivId));
-        const community = element("section", "paper-subsection community-comments");
-        discussion.append(element("h2", null, "Discussion"), actions, community);
-        article.append(element("h1", null, paper.title), pdfLine, discussion);
-        container.replaceChildren(article);
-        const pending = [paperComments.renderComments(community, paper, loadComments)];
+        discussion.append(element("h2", null, "Discussion"), actions);
+        const pending = [];
+        // The public OpenReview discussion, when there is one, comes before the site's own comments.
         if (paper.openreview) {
             const review = element("section", "paper-subsection");
             review.append(element("h3", null, "Public OpenReview discussion"));
             discussion.append(review);
             pending.push(showDiscussion(review, paper, forumUrl, loadDiscussion));
         }
+        const community = element("section", "paper-subsection community-comments");
+        discussion.append(community);
+        article.append(element("h1", null, paper.title), pdfLine, discussion);
+        container.replaceChildren(article);
+        pending.push(paperComments.renderComments(community, paper, loadComments));
         await Promise.all(pending);
         // Links to a comment or the form point into content that only exists once it has rendered.
         if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
